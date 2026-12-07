@@ -1,0 +1,2745 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KENWORKS PATTERN EXTRACTOR — Sublimation &amp; High-Res Print Studio</title>
+  <!-- Load Tailwind CSS for responsive dark pro studio layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter font for clean studio typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configure Tailwind theme tokens for dark pro print studio aesthetic
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            studio: {
+              bg: '#0b0e14',
+              panel: '#121722',
+              card: '#181f2e',
+              border: '#252f45',
+              accent: '#06b6d4',
+              accentHover: '#22d3ee',
+              magenta: '#ec4899',
+              amber: '#f59e0b',
+              emerald: '#10b981',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbars and studio checkerboard background */
+    body {
+      background-color: #0b0e14;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Transparency checkerboard pattern for isolated cutouts & seamless preview */
+    .checkerboard {
+      background-color: #101520;
+      background-image:
+        linear-gradient(45deg, #1a2234 25%, transparent 25%),
+        linear-gradient(-45deg, #1a2234 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1a2234 75%),
+        linear-gradient(-45deg, transparent 75%, #1a2234 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+
+    .checkerboard-sm {
+      background-color: #0e131d;
+      background-image:
+        linear-gradient(45deg, #182032 25%, transparent 25%),
+        linear-gradient(-45deg, #182032 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #182032 75%),
+        linear-gradient(-45deg, transparent 75%, #182032 75%);
+      background-size: 10px 10px;
+      background-position: 0 0, 0 5px, 5px -5px, -5px 0px;
+    }
+
+    /* Custom range slider styling */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #252f45;
+      outline: none;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #06b6d4;
+      border: 2px solid #0b0e14;
+      cursor: pointer;
+      box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.25);
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+      background: #22d3ee;
+      transform: scale(1.12);
+    }
+
+    /* Thin custom scrollbar for sidebars */
+    .studio-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .studio-scroll::-webkit-scrollbar-track {
+      background: #0e131c;
+    }
+    .studio-scroll::-webkit-scrollbar-thumb {
+      background: #29354d;
+      border-radius: 9999px;
+    }
+    .studio-scroll::-webkit-scrollbar-thumb:hover {
+      background: #3b4c6e;
+    }
+
+    /* Main interactive canvas style */
+    #mainCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-studio-bg text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Top Studio Header Bar -->
+  <header class="sticky top-0 z-30 border-b border-studio-border bg-studio-panel/95 backdrop-blur-md">
+    <div class="max-w-[1920px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Title & Sublimation Tag -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-cyan-950/50 shrink-0">
+          <!-- Inline SVG icon for KENWORKS PATTERN EXTRACTOR -->
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 3h12l4 6-3 2-2-2v12H7V9L5 11 2 9l4-6z" stroke-linejoin="round" />
+            <circle cx="12" cy="14" r="2.5" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white truncate">
+              KENWORKS PATTERN EXTRACTOR <span class="text-cyan-400">&amp; 8K / 300 DPI Prep</span>
+            </h1>
+            <span class="px-2 py-0.5 text-[11px] font-mono font-medium rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              KENWORKS • 8K / 300 DPI
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 truncate">
+            KENWORKS PATTERN EXTRACTOR • Extract jersey/shirt patterns, split motifs &amp; export 300 DPI PNG up to 8K
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Action & Status Pills -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div id="statusBadge" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-studio-card border border-studio-border text-xs font-mono text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="statusText">Ready • Mag-upload ng shirt o pattern image</span>
+        </div>
+
+        <label for="fileInput" class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-studio-card hover:bg-slate-800 border border-studio-border text-xs sm:text-sm font-medium text-white transition active:scale-[0.99]">
+          <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>Upload Shirt / Mockup</span>
+        </label>
+        <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+
+        <button id="resetAllBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-studio-card hover:bg-rose-950/60 border border-studio-border hover:border-rose-500/40 text-xs sm:text-sm font-medium text-slate-300 hover:text-rose-200 transition" title="Reset edits">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span class="hidden sm:inline">Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Inline Notification / Message Banner (No alert() used anywhere) -->
+  <div id="messageBanner" class="hidden max-w-[1920px] w-full mx-auto px-3 sm:px-5 pt-2.5">
+    <div id="messageBannerInner" class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border text-xs sm:text-sm bg-cyan-950/60 border-cyan-500/40 text-cyan-100">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="16" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <span id="messageBannerText">Notification message</span>
+      </div>
+      <button id="closeBannerBtn" type="button" class="text-cyan-300 hover:text-white p-1 rounded-lg" aria-label="Close message">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- Main 3-Column Responsive Studio Workspace -->
+  <main class="flex-1 max-w-[1920px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+    <!-- LEFT SIDEBAR: Upload, Crop Mode, & Pattern Extraction / Cutout Controls (3 cols on lg) -->
+    <aside class="lg:col-span-3 bg-studio-panel border border-studio-border rounded-2xl p-3.5 sm:p-4 space-y-4 lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-88px)] lg:overflow-y-auto studio-scroll">
+
+      <!-- 1. Source Upload & Sample Pattern Generator -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-400">
+            1. Source Image / Shirt Photo
+          </h2>
+          <span id="sourceDimsLabel" class="text-[11px] font-mono text-slate-400">No image</span>
+        </div>
+
+        <div id="dropZone" class="border-2 border-dashed border-studio-border hover:border-cyan-500/60 bg-studio-card/60 rounded-xl p-4 text-center transition cursor-pointer">
+          <svg class="w-7 h-7 mx-auto mb-1.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          <p class="text-xs font-medium text-slate-200">
+            I-drag dito ang PNG, JPG, o WEBP
+          </p>
+          <p class="text-[11px] text-slate-400 mt-0.5">
+            Jersey mockup, full-sublimation shirt photo, o pattern
+          </p>
+        </div>
+
+        <button id="loadSampleBtn" type="button" class="w-full py-2 px-3 rounded-xl bg-studio-card hover:bg-slate-800 border border-studio-border text-xs font-medium text-cyan-300 flex items-center justify-center gap-2 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span>Load Sample Sublimation Jersey Mockup</span>
+        </button>
+      </section>
+
+      <hr class="border-studio-border" />
+
+      <!-- 2. Selection & Crop Box Mode -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-400">
+            2. Extraction &amp; Crop Box
+          </h2>
+          <span class="text-[11px] text-slate-400">Drag / Resize</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 bg-studio-card p-1 rounded-xl border border-studio-border">
+          <button data-crop-mode="full" type="button" class="crop-mode-btn py-2 px-2 rounded-lg text-[11px] font-semibold bg-cyan-500 text-slate-950 transition">
+            Full Shirt
+          </button>
+          <button data-crop-mode="region" type="button" class="crop-mode-btn py-2 px-2 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition">
+            Region Crop
+          </button>
+          <button data-crop-mode="tile" type="button" class="crop-mode-btn py-2 px-2 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition">
+            Tile Maker
+          </button>
+        </div>
+
+        <p id="cropModeDesc" class="text-[11px] text-slate-400 leading-relaxed">
+          <strong class="text-slate-200">Full Shirt:</strong> Kinukuha ang buong canvas area ng sublimation shirt/mockup.
+        </p>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="centerCropBtn" type="button" class="py-2 px-2.5 rounded-xl bg-studio-card hover:bg-slate-800 border border-studio-border text-xs font-medium text-slate-200 transition">
+            Center Box
+          </button>
+          <button id="fitToCropBtn" type="button" class="py-2 px-2.5 rounded-xl bg-studio-card hover:bg-slate-800 border border-studio-border text-xs font-medium text-slate-200 transition">
+            Fit Box to Image
+          </button>
+        </div>
+      </section>
+
+      <hr class="border-studio-border" />
+
+      <!-- 3. Pattern Extraction, Texture Smoothing & Dye-Sub Color Prep -->
+      <section class="space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-400">
+          3. Texture &amp; Dye-Sub Color Boost
+        </h2>
+
+        <!-- Wrinkle / Fabric Texture Smoothing -->
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <label for="smoothSlider" class="text-slate-300 font-medium">Wrinkle / Fabric Smooth</label>
+            <span id="smoothVal" class="font-mono text-cyan-300">0</span>
+          </div>
+          <input id="smoothSlider" type="range" min="0" max="100" value="0" class="studio-slider" />
+          <p class="text-[10px] text-slate-400">Pinapakalma ang magaspang na tela/fold grain bago i-export.</p>
+        </div>
+
+        <!-- Saturation Boost for Dye Sublimation -->
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <label for="satSlider" class="text-slate-300 font-medium">Sublimation Saturation</label>
+            <span id="satVal" class="font-mono text-cyan-300">115%</span>
+          </div>
+          <input id="satSlider" type="range" min="0" max="200" value="115" class="studio-slider" />
+        </div>
+
+        <!-- Contrast Boost -->
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <label for="contrastSlider" class="text-slate-300 font-medium">Pattern Contrast</label>
+            <span id="contrastVal" class="font-mono text-cyan-300">108%</span>
+          </div>
+          <input id="contrastSlider" type="range" min="50" max="180" value="108" class="studio-slider" />
+        </div>
+
+        <!-- Brightness / Exposure -->
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <label for="brightSlider" class="text-slate-300 font-medium">Brightness</label>
+            <span id="brightVal" class="font-mono text-cyan-300">100%</span>
+          </div>
+          <input id="brightSlider" type="range" min="50" max="150" value="100" class="studio-slider" />
+        </div>
+
+        <!-- Sharpness / Edge Crispness -->
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <label for="sharpSlider" class="text-slate-300 font-medium">Edge Crispness (Unsharp)</label>
+            <span id="sharpVal" class="font-mono text-cyan-300">15</span>
+          </div>
+          <input id="sharpSlider" type="range" min="0" max="100" value="15" class="studio-slider" />
+        </div>
+      </section>
+
+      <hr class="border-studio-border" />
+
+      <!-- 4. Background / Shirt Edge Isolation (Magic Wand & Eraser Brush) -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-400">
+            4. Edge &amp; BG Cutout Tools
+          </h2>
+          <span id="maskStatus" class="text-[11px] font-mono text-emerald-400">Active</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="toolNavBtn" type="button" class="tool-btn py-2 px-2 rounded-xl text-[11px] font-semibold bg-cyan-500/20 border border-cyan-500 text-cyan-200 transition">
+            Pan / Box
+          </button>
+          <button id="toolWandBtn" type="button" class="tool-btn py-2 px-2 rounded-xl text-[11px] font-semibold bg-studio-card hover:bg-slate-800 border border-studio-border text-slate-300 transition">
+            Magic Cut
+          </button>
+          <button id="toolBrushBtn" type="button" class="tool-btn py-2 px-2 rounded-xl text-[11px] font-semibold bg-studio-card hover:bg-slate-800 border border-studio-border text-slate-300 transition">
+            Erase Brush
+          </button>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <label for="tolSlider" class="text-slate-300 font-medium">Magic Wand Tolerance</label>
+            <span id="tolVal" class="font-mono text-cyan-300">28</span>
+          </div>
+          <input id="tolSlider" type="range" min="2" max="120" value="28" class="studio-slider" />
+          <p class="text-[10px] text-slate-400">I-click ang background/shirt edge sa Magic Cut mode para tanggalin ang katulad na kulay.</p>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <label for="brushSlider" class="text-slate-300 font-medium">Erase Brush Size</label>
+            <span id="brushVal" class="font-mono text-cyan-300">28 px</span>
+          </div>
+          <input id="brushSlider" type="range" min="6" max="140" value="28" class="studio-slider" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button id="undoMaskBtn" type="button" class="py-2 px-2.5 rounded-xl bg-studio-card hover:bg-slate-800 border border-studio-border text-xs font-medium text-slate-200 transition">
+            Undo Cutout
+          </button>
+          <button id="restoreMaskBtn" type="button" class="py-2 px-2.5 rounded-xl bg-studio-card hover:bg-slate-800 border border-studio-border text-xs font-medium text-amber-300 transition">
+            Restore All
+          </button>
+        </div>
+      </section>
+
+      <hr class="border-studio-border" />
+
+      <!-- 4B. Pattern Layer Splitter & Component Separator -->
+      <section class="space-y-3" id="patternSplitterSection">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-fuchsia-400">
+            4B. Pattern Splitter (Hiwahiwalay)
+          </h2>
+          <span id="patternCountBadge" class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30">
+            0 Pieces
+          </span>
+        </div>
+
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Paghiwalayin ang mga motif/bahagi ng design sa magkakahiwalay na pattern pieces para ma-toggle, ma-recolor, mailipat, o ma-export nang hiwalay.
+        </p>
+
+        <!-- Manual Region Stamp Split Tool Toggle -->
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="toolSplitRegionBtn" type="button" class="tool-btn py-2 px-2.5 rounded-xl text-[11px] font-semibold bg-studio-card hover:bg-slate-800 border border-studio-border text-slate-200 transition flex items-center justify-center gap-1.5">
+            <span>✂️</span>
+            <span>Manual Split Box</span>
+          </button>
+          <button id="autoSplitMotifsBtn" type="button" class="py-2 px-2.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-fuchsia-600/80 to-cyan-600/80 hover:from-fuchsia-500 hover:to-cyan-500 text-white border border-fuchsia-400/30 transition flex items-center justify-center gap-1.5">
+            <span>🧩</span>
+            <span>Auto Split Motifs</span>
+          </button>
+        </div>
+
+        <!-- Auto-Segmentation Parameters -->
+        <div class="bg-studio-card/70 border border-studio-border rounded-xl p-2.5 space-y-2.5">
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <label for="minMotifAreaSlider" class="text-slate-300 font-medium">Min Motif Size (%)</label>
+              <span id="minMotifAreaVal" class="font-mono text-fuchsia-300">1.5%</span>
+            </div>
+            <input id="minMotifAreaSlider" type="range" min="0.2" max="15" step="0.2" value="1.5" class="studio-slider" />
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <label for="colorClusterSlider" class="text-slate-300 font-medium">Color Group Sensitivity</label>
+              <span id="colorClusterVal" class="font-mono text-fuchsia-300">34</span>
+            </div>
+            <input id="colorClusterSlider" type="range" min="8" max="110" step="1" value="34" class="studio-slider" />
+            <p class="text-[10px] text-slate-400">
+              Pinagsasama ang magkakatabing pixels/kulay bilang hiwalay na pattern piece.
+            </p>
+          </div>
+        </div>
+
+        <!-- Batch Actions for Separated Pieces -->
+        <div class="grid grid-cols-2 gap-2">
+          <button id="exportAllPiecesBtn" type="button" disabled class="py-2 px-2.5 rounded-xl bg-studio-card hover:bg-slate-800 border border-studio-border disabled:opacity-40 disabled:cursor-not-allowed text-xs font-semibold text-cyan-300 transition">
+            Batch Export (300 DPI)
+          </button>
+          <button id="clearPiecesBtn" type="button" disabled class="py-2 px-2.5 rounded-xl bg-studio-card hover:bg-rose-950/60 border border-studio-border disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium text-rose-300 transition">
+            Clear Pieces
+          </button>
+        </div>
+
+        <!-- Separated Patterns List / Deck -->
+        <div id="separatedPatternsList" class="space-y-2 max-h-80 overflow-y-auto studio-scroll pr-0.5">
+          <div id="emptyPiecesHint" class="text-center py-4 px-3 rounded-xl bg-studio-card/50 border border-dashed border-studio-border text-[11px] text-slate-400">
+            Wala pang nahiwalay na pattern pieces. Gamitin ang <span class="text-fuchsia-300 font-medium">Auto Split Motifs</span> o <span class="text-cyan-300 font-medium">Manual Split Box</span> para maghiwalay ng bahagi.
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- CENTER STAGE: Interactive Canvas + Seamless Repeat Grid Preview + AI Note (6 cols on lg) -->
+    <section class="lg:col-span-6 space-y-4">
+
+      <!-- Canvas Viewport Card -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl overflow-hidden shadow-xl">
+        <!-- Canvas Toolbar -->
+        <div class="px-3.5 py-2.5 border-b border-studio-border bg-studio-card/70 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button id="zoomOutBtn" type="button" class="p-2 rounded-lg bg-studio-panel hover:bg-slate-800 border border-studio-border text-slate-200 transition" title="Zoom Out">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /><line x1="8" y1="11" x2="14" y2="11" />
+              </svg>
+            </button>
+            <span id="zoomLabel" class="px-2.5 py-1 rounded-lg bg-studio-panel border border-studio-border text-xs font-mono text-cyan-300 min-w-[64px] text-center">
+              100%
+            </span>
+            <button id="zoomInBtn" type="button" class="p-2 rounded-lg bg-studio-panel hover:bg-slate-800 border border-studio-border text-slate-200 transition" title="Zoom In">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /><line x1="11" y1="8" x2="11" y2="14" /><line x1="8" y1="11" x2="14" y2="11" />
+              </svg>
+            </button>
+            <button id="fitViewBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-studio-panel hover:bg-slate-800 border border-studio-border text-xs font-medium text-slate-200 transition">
+              Fit View
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-slate-400 hidden sm:inline">Crop Aspect:</span>
+            <select id="aspectPresetSelect" class="bg-studio-panel border border-studio-border rounded-lg px-2.5 py-1.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-cyan-500">
+              <option value="free">Free Box</option>
+              <option value="1:1">1:1 Square</option>
+              <option value="16:9">16:9 (8K Ultra)</option>
+              <option value="2:3">2:3 (24"x36" Print)</option>
+              <option value="4:5">4:5 Portrait</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Main Interactive Canvas Area -->
+        <div class="relative w-full h-[380px] sm:h-[460px] md:h-[510px] checkerboard select-none">
+          <canvas id="mainCanvas"></canvas>
+
+          <!-- Empty State Overlay when no image loaded yet -->
+          <div id="emptyCanvasOverlay" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
+            <div class="max-w-md bg-studio-panel/90 border border-studio-border rounded-2xl p-5 shadow-2xl backdrop-blur-sm">
+              <p class="text-sm font-semibold text-white">Walang pang na-load na image</p>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Mag-upload ng full sublimation t-shirt o jersey photo/mockup sa kaliwa, o i-click ang <span class="text-cyan-300 font-medium">Load Sample Sublimation Jersey Mockup</span> para agad masubukan.
+              </p>
+            </div>
+          </div>
+
+          <!-- Floating Active Tool & Coordinates Pill -->
+          <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-xl bg-studio-panel/90 border border-studio-border backdrop-blur-sm text-[11px] font-mono text-slate-300 pointer-events-none flex items-center gap-2">
+            <span id="activeToolBadge" class="text-cyan-400 font-semibold">PAN / CROP BOX</span>
+            <span>•</span>
+            <span id="cropBoxInfo">Box: 0 × 0 px</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seamless Tile Repeat Preview Card (1x1, 2x2, 3x3) -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-400">
+              Seamless Pattern Repeat Preview (No-Seam Check)
+            </h2>
+            <p class="text-xs text-slate-400">
+              I-inspect kung magkadugtong nang maayos ang extracted pattern sa 1×1, 2×2, o 3×3 repeat grid.
+            </p>
+          </div>
+
+          <!-- Repeat Grid Selector -->
+          <div class="flex items-center gap-1 bg-studio-card p-1 rounded-xl border border-studio-border">
+            <button data-repeat="1" type="button" class="repeat-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-white transition">
+              1×1
+            </button>
+            <button data-repeat="2" type="button" class="repeat-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-cyan-500 text-slate-950 transition">
+              2×2
+            </button>
+            <button data-repeat="3" type="button" class="repeat-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-white transition">
+              3×3
+            </button>
+          </div>
+        </div>
+
+        <!-- Seamless Blend Edge & Refresh Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-studio-card/70 border border-studio-border rounded-xl px-3 py-2">
+          <div class="flex items-center gap-2.5 flex-1 min-w-[180px]">
+            <label for="seamBlendSlider" class="text-xs text-slate-300 whitespace-nowrap">Edge Seam Blend:</label>
+            <input id="seamBlendSlider" type="range" min="0" max="35" value="10" class="studio-slider" />
+            <span id="seamBlendVal" class="text-xs font-mono text-cyan-300 w-10 text-right">10%</span>
+          </div>
+          <button id="refreshPreviewBtn" type="button" class="px-3 py-1.5 rounded-lg bg-studio-panel hover:bg-slate-800 border border-studio-border text-xs font-medium text-cyan-300 transition">
+            Refresh Repeat Grid
+          </button>
+        </div>
+
+        <!-- Tiled Preview Container -->
+        <div id="repeatPreviewContainer" class="w-full h-56 sm:h-64 rounded-xl border border-studio-border checkerboard overflow-hidden grid grid-cols-2 grid-rows-2">
+          <!-- Dynamically populated with tiled canvas clones -->
+        </div>
+      </div>
+
+      <!-- Technical Note on AI De-Wrinkling vs. Browser High-Res Print Prep -->
+      <div class="bg-amber-950/25 border border-amber-500/35 rounded-2xl p-3.5 sm:p-4 flex items-start gap-3">
+        <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 9v4" />
+            <path d="M12 17h.01" />
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          </svg>
+        </div>
+        <div class="text-xs text-slate-300 space-y-1 leading-relaxed">
+          <p class="font-semibold text-amber-300">
+            Mahalagang Paalala (AI De-Wrinkling vs. Local 8K / 300 DPI Prep):
+          </p>
+          <p>
+            Ang <strong>true AI de-wrinkling / missing-detail reconstruction</strong> mula sa matinding lukot o 3D folded jersey photos ay pinakamahusay gawin sa mga external AI image-to-image / upscaler tools. Ang browser studio na ito ay nakatuon sa <strong>mabilis na local canvas cropping, color/texture prep, seamless repeat tiling, mirror toggle, at totoong 300 DPI PNG export hanggang 8K</strong> nang hindi binibigatan ang server o browser.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT SIDEBAR: 8K & 300 DPI Print Spec, Mirror Toggle, & High-Res PNG Export (3 cols on lg) -->
+    <aside class="lg:col-span-3 bg-studio-panel border border-studio-border rounded-2xl p-3.5 sm:p-4 space-y-4 lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-88px)] lg:overflow-y-auto studio-scroll">
+
+      <!-- 5. Resolution & 300 DPI Print Dimensions -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-400">
+            5. 8K &amp; 300 DPI Print Specs
+          </h2>
+          <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 text-[10px] font-mono font-semibold">
+            300 DPI
+          </span>
+        </div>
+
+        <!-- Output Preset Selector -->
+        <div class="space-y-1">
+          <label for="resolutionPreset" class="block text-xs font-medium text-slate-300">
+            Resolution / Print Preset
+          </label>
+          <select id="resolutionPreset" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-xs font-medium text-white focus:outline-none focus:border-cyan-500">
+            <option value="8k_ultra">8K Ultra Wide (7680 × 4320 px)</option>
+            <option value="8k_square">8K Square Pattern (7680 × 7680 px)</option>
+            <option value="24x36_300">24" × 36" Poster/Sublimation @ 300 DPI (7200 × 10800 px)</option>
+            <option value="a3_300">A3 Print @ 300 DPI (3508 × 4961 px)</option>
+            <option value="4k_uhd">4K UHD (3840 × 2160 px)</option>
+            <option value="custom_300">Custom Inch / CM @ 300 DPI</option>
+          </select>
+        </div>
+
+        <!-- Custom Inch / CM @ 300 DPI Inputs -->
+        <div id="customPrintBox" class="bg-studio-card/80 border border-studio-border rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-slate-200">Physical Print Size @ 300 DPI</span>
+            <div class="flex rounded-lg bg-studio-panel p-0.5 border border-studio-border text-[11px] font-mono">
+              <button id="unitInBtn" type="button" class="px-2 py-0.5 rounded bg-cyan-500 text-slate-950 font-semibold">IN</button>
+              <button id="unitCmBtn" type="button" class="px-2 py-0.5 rounded text-slate-300 hover:text-white">CM</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="physWidthInput" class="block text-[10px] text-slate-400 mb-1">Width (<span class="unit-label">in</span>)</label>
+              <input id="physWidthInput" type="number" step="0.1" min="0.5" max="120" value="24" class="w-full bg-studio-panel border border-studio-border rounded-lg px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-cyan-500" />
+            </div>
+            <div>
+              <label for="physHeightInput" class="block text-[10px] text-slate-400 mb-1">Height (<span class="unit-label">in</span>)</label>
+              <input id="physHeightInput" type="number" step="0.1" min="0.5" max="120" value="36" class="w-full bg-studio-panel border border-studio-border rounded-lg px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-cyan-500" />
+            </div>
+          </div>
+
+          <p class="text-[10px] text-slate-400">
+            Formula: <span class="font-mono text-cyan-300">1 inch = 300 px</span> • <span class="font-mono text-cyan-300">1 cm = 118.11 px</span> (300 DPI)
+          </p>
+        </div>
+
+        <!-- Computed Output Pixel & Print Size Readout -->
+        <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-1.5 text-xs">
+          <div class="flex justify-between">
+            <span class="text-slate-400">Target Output Pixels:</span>
+            <span id="targetPxLabel" class="font-mono font-semibold text-cyan-300">7680 × 4320 px</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Print Size @ 300 DPI:</span>
+            <span id="targetInchLabel" class="font-mono text-slate-200">25.60" × 14.40"</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">PNG Metadata Chunk:</span>
+            <span class="font-mono text-emerald-400">pHYs 300 DPI (11811 px/m)</span>
+          </div>
+        </div>
+      </section>
+
+      <hr class="border-studio-border" />
+
+      <!-- 6. Sublimation Mirror Toggle & Export Mode -->
+      <section class="space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-400">
+          6. Sublimation Mirror &amp; Export
+        </h2>
+
+        <!-- Mirror for Sublimation Toggle -->
+        <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-studio-card border border-studio-border cursor-pointer hover:border-cyan-500/40 transition">
+          <div>
+            <p class="text-xs font-semibold text-white">Mirror for Sublimation</p>
+            <p class="text-[11px] text-slate-400">I-flip pahalang (horizontal mirror) para sa heat press transfer</p>
+          </div>
+          <input id="mirrorToggle" type="checkbox" class="sr-only peer" />
+          <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-500 relative shrink-0"></div>
+        </label>
+
+        <!-- Export Tile Mode (Single Extracted vs Tiled Sheet) -->
+        <div class="space-y-1">
+          <label for="exportTileMode" class="block text-xs font-medium text-slate-300">
+            Export Layout
+          </label>
+          <select id="exportTileMode" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-xs font-medium text-white focus:outline-none focus:border-cyan-500">
+            <option value="1">Single Extracted / Fitted Pattern (1×1)</option>
+            <option value="2">Seamless Repeat Sheet (2×2 Grid)</option>
+            <option value="3">Seamless Repeat Sheet (3×3 Grid)</option>
+          </select>
+        </div>
+
+        <!-- Export Progress Bar (hidden until exporting) -->
+        <div id="exportProgressBox" class="hidden space-y-1.5 bg-studio-card border border-cyan-500/40 rounded-xl p-3">
+          <div class="flex justify-between text-xs font-mono">
+            <span id="exportProgressText" class="text-cyan-300">Rendering tiles...</span>
+            <span id="exportProgressPct" class="text-white">0%</span>
+          </div>
+          <div class="w-full h-2 bg-studio-panel rounded-full overflow-hidden">
+            <div id="exportProgressBar" class="h-full bg-gradient-to-r from-cyan-500 to-fuchsia-500 transition-all duration-150" style="width: 0%"></div>
+          </div>
+          <p id="exportSubNote" class="text-[10px] text-slate-400">
+            Chunked tile rendering keeps the browser responsive at 8K / 300 DPI.
+          </p>
+        </div>
+
+        <!-- Primary Export Button -->
+        <button id="exportPngBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-950/60 flex items-center justify-center gap-2 transition active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Export 300 DPI PNG</span>
+        </button>
+
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Ang na-download na <code class="text-cyan-300">.png</code> ay may naka-embed na <strong>300 DPI (11,811 px/meter)</strong> <code class="text-slate-300">pHYs</code> metadata chunk.
+        </p>
+      </section>
+    </aside>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * SUBLIMATION PATTERN EXTRACTOR & 8K / 300 DPI PRINT PREP STUDIO
+     * Single-file browser application using HTML5 Canvas, pixel-level color/
+     * smoothing/cutout processing, seamless edge-blended tiling, and PNG pHYs
+     * 300 DPI metadata chunk injection.
+     * =========================================================================
+     */
+
+    // --- Application State ---
+    const state = {
+      sourceImage: null,          // HTMLImageElement of uploaded/sample image
+      sourceWidth: 0,
+      sourceHeight: 0,
+      processedCanvas: null,      // Working offscreen canvas with color/smooth/mask applied
+      maskCanvas: null,           // Alpha mask canvas (white = keep, transparent = cut out)
+      maskHistory: [],            // Undo stack of mask snapshots (ImageData)
+      maxUndo: 15,
+
+      // Viewport transform (pan & zoom on mainCanvas)
+      viewScale: 1,
+      viewOffsetX: 0,
+      viewOffsetY: 0,
+
+      // Active tool & crop box mode
+      activeTool: 'nav',          // 'nav' | 'wand' | 'brush' | 'splitBox'
+      cropMode: 'full',           // 'full' | 'region' | 'tile'
+      aspectPreset: 'free',       // 'free' | '1:1' | '16:9' | '2:3' | '4:5'
+
+      // Crop box in source image coordinates
+      cropBox: { x: 0, y: 0, w: 0, h: 0 },
+
+      // Manual split box drag state in source image coordinates
+      splitDraftBox: null,        // { x, y, w, h } while dragging
+
+      // Separated pattern pieces collection
+      // Each piece: {
+      //   id, name, canvas, thumbUrl, visible, solo,
+      //   hueRotate, offsetX, offsetY, bounds: { x, y, w, h }
+      // }
+      separatedPieces: [],
+      pieceCounter: 0,
+      splitterSettings: {
+        minAreaPct: 1.5,
+        colorSensitivity: 34,
+      },
+
+      // Pointer interaction state
+      pointer: {
+        isDown: false,
+        mode: null,             // 'pan' | 'moveCrop' | 'resizeCrop' | 'brush'
+        handle: null,           // 'nw' | 'ne' | 'sw' | 'se'
+        startX: 0,
+        startY: 0,
+        origBox: null,
+        origOffsetX: 0,
+        origOffsetY: 0,
+        lastImgX: null,
+        lastImgY: null,
+      },
+
+      // Pattern extraction & dye-sublimation color settings
+      filters: {
+        smooth: 0,              // 0..100
+        saturation: 115,        // 0..200 (%)
+        contrast: 108,          // 50..180 (%)
+        brightness: 100,        // 50..150 (%)
+        sharpness: 15,          // 0..100
+        wandTolerance: 28,      // 2..120
+        brushSize: 28,          // 6..140 (in source px)
+      },
+
+      // Seamless preview & export settings
+      repeatGrid: 2,              // 1 | 2 | 3
+      seamBlend: 10,              // 0..35 (%)
+      resolutionPreset: '8k_ultra',
+      unit: 'in',                 // 'in' | 'cm'
+      physWidth: 24,
+      physHeight: 36,
+      mirrorSublimation: false,
+      exportTileMode: '1',        // '1' | '2' | '3'
+      isExporting: false,
+    };
+
+    // --- DOM References ---
+    const dom = {
+      fileInput: document.getElementById('fileInput'),
+      dropZone: document.getElementById('dropZone'),
+      loadSampleBtn: document.getElementById('loadSampleBtn'),
+      resetAllBtn: document.getElementById('resetAllBtn'),
+      sourceDimsLabel: document.getElementById('sourceDimsLabel'),
+      statusText: document.getElementById('statusText'),
+
+      messageBanner: document.getElementById('messageBanner'),
+      messageBannerInner: document.getElementById('messageBannerInner'),
+      messageBannerText: document.getElementById('messageBannerText'),
+      closeBannerBtn: document.getElementById('closeBannerBtn'),
+
+      mainCanvas: document.getElementById('mainCanvas'),
+      emptyCanvasOverlay: document.getElementById('emptyCanvasOverlay'),
+      activeToolBadge: document.getElementById('activeToolBadge'),
+      cropBoxInfo: document.getElementById('cropBoxInfo'),
+      zoomLabel: document.getElementById('zoomLabel'),
+      zoomInBtn: document.getElementById('zoomInBtn'),
+      zoomOutBtn: document.getElementById('zoomOutBtn'),
+      fitViewBtn: document.getElementById('fitViewBtn'),
+      aspectPresetSelect: document.getElementById('aspectPresetSelect'),
+
+      cropModeBtns: document.querySelectorAll('.crop-mode-btn'),
+      cropModeDesc: document.getElementById('cropModeDesc'),
+      centerCropBtn: document.getElementById('centerCropBtn'),
+      fitToCropBtn: document.getElementById('fitToCropBtn'),
+
+      smoothSlider: document.getElementById('smoothSlider'),
+      smoothVal: document.getElementById('smoothVal'),
+      satSlider: document.getElementById('satSlider'),
+      satVal: document.getElementById('satVal'),
+      contrastSlider: document.getElementById('contrastSlider'),
+      contrastVal: document.getElementById('contrastVal'),
+      brightSlider: document.getElementById('brightSlider'),
+      brightVal: document.getElementById('brightVal'),
+      sharpSlider: document.getElementById('sharpSlider'),
+      sharpVal: document.getElementById('sharpVal'),
+
+      toolNavBtn: document.getElementById('toolNavBtn'),
+      toolWandBtn: document.getElementById('toolWandBtn'),
+      toolBrushBtn: document.getElementById('toolBrushBtn'),
+      toolSplitRegionBtn: document.getElementById('toolSplitRegionBtn'),
+      autoSplitMotifsBtn: document.getElementById('autoSplitMotifsBtn'),
+      minMotifAreaSlider: document.getElementById('minMotifAreaSlider'),
+      minMotifAreaVal: document.getElementById('minMotifAreaVal'),
+      colorClusterSlider: document.getElementById('colorClusterSlider'),
+      colorClusterVal: document.getElementById('colorClusterVal'),
+      exportAllPiecesBtn: document.getElementById('exportAllPiecesBtn'),
+      clearPiecesBtn: document.getElementById('clearPiecesBtn'),
+      separatedPatternsList: document.getElementById('separatedPatternsList'),
+      emptyPiecesHint: document.getElementById('emptyPiecesHint'),
+      patternCountBadge: document.getElementById('patternCountBadge'),
+      tolSlider: document.getElementById('tolSlider'),
+      tolVal: document.getElementById('tolVal'),
+      brushSlider: document.getElementById('brushSlider'),
+      brushVal: document.getElementById('brushVal'),
+      undoMaskBtn: document.getElementById('undoMaskBtn'),
+      restoreMaskBtn: document.getElementById('restoreMaskBtn'),
+      maskStatus: document.getElementById('maskStatus'),
+
+      repeatBtns: document.querySelectorAll('.repeat-btn'),
+      seamBlendSlider: document.getElementById('seamBlendSlider'),
+      seamBlendVal: document.getElementById('seamBlendVal'),
+      refreshPreviewBtn: document.getElementById('refreshPreviewBtn'),
+      repeatPreviewContainer: document.getElementById('repeatPreviewContainer'),
+
+      resolutionPreset: document.getElementById('resolutionPreset'),
+      unitInBtn: document.getElementById('unitInBtn'),
+      unitCmBtn: document.getElementById('unitCmBtn'),
+      physWidthInput: document.getElementById('physWidthInput'),
+      physHeightInput: document.getElementById('physHeightInput'),
+      targetPxLabel: document.getElementById('targetPxLabel'),
+      targetInchLabel: document.getElementById('targetInchLabel'),
+
+      mirrorToggle: document.getElementById('mirrorToggle'),
+      exportTileMode: document.getElementById('exportTileMode'),
+      exportProgressBox: document.getElementById('exportProgressBox'),
+      exportProgressText: document.getElementById('exportProgressText'),
+      exportProgressPct: document.getElementById('exportProgressPct'),
+      exportProgressBar: document.getElementById('exportProgressBar'),
+      exportSubNote: document.getElementById('exportSubNote'),
+      exportPngBtn: document.getElementById('exportPngBtn'),
+    };
+
+    const mainCtx = dom.mainCanvas.getContext('2d');
+
+    // --- Helper: Non-blocking UI Banner Notification ---
+    function showMessage(text, type = 'info') {
+      dom.messageBannerText.textContent = text;
+      dom.messageBanner.classList.remove('hidden');
+
+      dom.messageBannerInner.className = 'flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border text-xs sm:text-sm ';
+      if (type === 'error') {
+        dom.messageBannerInner.className += 'bg-rose-950/70 border-rose-500/40 text-rose-100';
+      } else if (type === 'success') {
+        dom.messageBannerInner.className += 'bg-emerald-950/70 border-emerald-500/40 text-emerald-100';
+      } else {
+        dom.messageBannerInner.className += 'bg-cyan-950/60 border-cyan-500/40 text-cyan-100';
+      }
+    }
+
+    function hideMessage() {
+      dom.messageBanner.classList.add('hidden');
+    }
+
+    dom.closeBannerBtn.addEventListener('click', hideMessage);
+
+    // --- Sample Sublimation T-Shirt / Jersey Generator (Built-in Demo) ---
+    function generateSampleSublimationShirt() {
+      const w = 1200;
+      const h = 1200;
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
+
+      // Studio backdrop
+      const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.45, 80, w * 0.5, h * 0.5, w * 0.75);
+      bgGrad.addColorStop(0, '#1e293b');
+      bgGrad.addColorStop(1, '#090d16');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Draw jersey silhouette path
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(465, 165); // Left shoulder/collar
+      ctx.quadraticCurveTo(600, 235, 735, 165); // Collar dip
+      ctx.lineTo(985, 255); // Right shoulder tip
+      ctx.lineTo(1085, 515); // Right sleeve outer
+      ctx.lineTo(915, 575); // Right sleeve cuff
+      ctx.lineTo(865, 455); // Right underarm
+      ctx.lineTo(875, 1045); // Right side seam
+      ctx.quadraticCurveTo(600, 1080, 325, 1045); // Bottom hem
+      ctx.lineTo(335, 455); // Left underarm
+      ctx.lineTo(285, 575); // Left sleeve cuff
+      ctx.lineTo(115, 515); // Left sleeve outer
+      ctx.lineTo(215, 255); // Left shoulder tip
+      ctx.closePath();
+
+      // Drop shadow under shirt
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.75)';
+      ctx.shadowBlur = 45;
+      ctx.shadowOffsetY = 20;
+      ctx.fillStyle = '#0f172a';
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+
+      // Clip to shirt interior and render vibrant sublimation pattern
+      ctx.clip();
+
+      // Base vibrant sublimation gradient
+      const subGrad = ctx.createLinearGradient(150, 180, 1050, 1060);
+      subGrad.addColorStop(0, '#0ea5e9');
+      subGrad.addColorStop(0.5, '#6366f1');
+      subGrad.addColorStop(1, '#ec4899');
+      ctx.fillStyle = subGrad;
+      ctx.fillRect(100, 150, 1000, 960);
+
+      // Geometric / halftone sublimation pattern motifs
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.lineWidth = 4;
+      for (let gx = 120; gx < 1080; gx += 90) {
+        for (let gy = 170; gy < 1080; gy += 90) {
+          ctx.beginPath();
+          ctx.moveTo(gx, gy - 32);
+          ctx.lineTo(gx + 32, gy);
+          ctx.lineTo(gx, gy + 32);
+          ctx.lineTo(gx - 32, gy);
+          ctx.closePath();
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.25)';
+          ctx.beginPath();
+          ctx.arc(gx, gy, 7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Diagonal speed stripes
+      ctx.fillStyle = 'rgba(34, 211, 238, 0.22)';
+      for (let s = -400; s < 1400; s += 220) {
+        ctx.beginPath();
+        ctx.moveTo(s, 180);
+        ctx.lineTo(s + 85, 180);
+        ctx.lineTo(s - 140, 1080);
+        ctx.lineTo(s - 225, 1080);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Simulated fabric folds & shading across shirt
+      for (let fold = 0; fold < 7; fold++) {
+        const fx = 260 + fold * 115;
+        const foldGrad = ctx.createLinearGradient(fx - 45, 200, fx + 45, 200);
+        foldGrad.addColorStop(0, 'rgba(0,0,0,0)');
+        foldGrad.addColorStop(0.45, 'rgba(255,255,255,0.14)');
+        foldGrad.addColorStop(0.55, 'rgba(0,0,0,0.22)');
+        foldGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = foldGrad;
+        ctx.fillRect(fx - 45, 180, 90, 900);
+      }
+
+      // Subtle jersey micro-mesh texture lines
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+      for (let my = 180; my < 1080; my += 6) {
+        ctx.fillRect(100, my, 1000, 1);
+      }
+
+      ctx.restore();
+
+      // Collar trim highlight
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(465, 165);
+      ctx.quadraticCurveTo(600, 235, 735, 165);
+      ctx.stroke();
+
+      return c.toDataURL('image/png');
+    }
+
+    // --- Load Image into Studio ---
+    function loadImageFromSrc(src, labelName = 'Loaded Image') {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          state.sourceImage = img;
+          state.sourceWidth = img.naturalWidth || img.width;
+          state.sourceHeight = img.naturalHeight || img.height;
+
+          // Initialize mask canvas (full white = opaque)
+          state.maskCanvas = document.createElement('canvas');
+          state.maskCanvas.width = state.sourceWidth;
+          state.maskCanvas.height = state.sourceHeight;
+          const mCtx = state.maskCanvas.getContext('2d');
+          mCtx.fillStyle = '#ffffff';
+          mCtx.fillRect(0, 0, state.sourceWidth, state.sourceHeight);
+          state.maskHistory = [];
+          saveMaskSnapshot();
+
+          // Initialize processed canvas
+          state.processedCanvas = document.createElement('canvas');
+          state.processedCanvas.width = state.sourceWidth;
+          state.processedCanvas.height = state.sourceHeight;
+
+          // Reset crop box according to mode
+          resetCropBoxForMode(state.cropMode);
+
+          dom.emptyCanvasOverlay.classList.add('hidden');
+          dom.sourceDimsLabel.textContent = `${state.sourceWidth} × ${state.sourceHeight} px`;
+          dom.statusText.textContent = `${labelName} (${state.sourceWidth}×${state.sourceHeight})`;
+
+          fitViewToCanvas();
+          processImageAndUpdate();
+          showMessage(`Na-load ang "${labelName}" (${state.sourceWidth} × ${state.sourceHeight} px). Pwede nang i-crop, i-cutout, o i-export sa 8K / 300 DPI.`, 'success');
+        } catch (err) {
+          console.error(err);
+          showMessage('Nagkaproblema sa pag-initialize ng image canvas.', 'error');
+        }
+      };
+      img.onerror = () => {
+        showMessage('Hindi mabasa ang file. Subukan ang PNG, JPG, o WEBP.', 'error');
+      };
+      img.src = src;
+    }
+
+    // --- Mask History for Undo ---
+    function saveMaskSnapshot() {
+      if (!state.maskCanvas) return;
+      const ctx = state.maskCanvas.getContext('2d');
+      const snap = ctx.getImageData(0, 0, state.maskCanvas.width, state.maskCanvas.height);
+      state.maskHistory.push(snap);
+      if (state.maskHistory.length > state.maxUndo) {
+        state.maskHistory.shift();
+      }
+    }
+
+    function undoMask() {
+      if (!state.maskCanvas || state.maskHistory.length <= 1) {
+        showMessage('Wala nang ma-undo sa cutout mask.', 'info');
+        return;
+      }
+      state.maskHistory.pop(); // remove current
+      const prev = state.maskHistory[state.maskHistory.length - 1];
+      state.maskCanvas.getContext('2d').putImageData(prev, 0, 0);
+      processImageAndUpdate();
+      showMessage('Na-undo ang huling cutout action.', 'info');
+    }
+
+    function restoreFullMask() {
+      if (!state.maskCanvas) return;
+      const ctx = state.maskCanvas.getContext('2d');
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, state.maskCanvas.width, state.maskCanvas.height);
+      saveMaskSnapshot();
+      processImageAndUpdate();
+      showMessage('Naibalik ang buong image mask (walang cutout).', 'info');
+    }
+
+    // --- Magic Wand Flood-Fill Cutout on Source Colors ---
+    function applyMagicWandCutout(startX, startY) {
+      if (!state.sourceImage || !state.maskCanvas) return;
+      const x0 = Math.floor(startX);
+      const y0 = Math.floor(startY);
+      const w = state.sourceWidth;
+      const h = state.sourceHeight;
+      if (x0 < 0 || y0 < 0 || x0 >= w || y0 >= h) return;
+
+      // Read source pixels
+      const tempC = document.createElement('canvas');
+      tempC.width = w;
+      tempC.height = h;
+      const tCtx = tempC.getContext('2d');
+      tCtx.drawImage(state.sourceImage, 0, 0, w, h);
+      const srcData = tCtx.getImageData(0, 0, w, h).data;
+
+      // Read current mask
+      const mCtx = state.maskCanvas.getContext('2d');
+      const maskImg = mCtx.getImageData(0, 0, w, h);
+      const maskData = maskImg.data;
+
+      const idx0 = (y0 * w + x0) * 4;
+      const targetR = srcData[idx0];
+      const targetG = srcData[idx0 + 1];
+      const targetB = srcData[idx0 + 2];
+      const tol = state.filters.wandTolerance * 3; // scaled RGB distance threshold
+
+      const visited = new Uint8Array(w * h);
+      const stack = [x0, y0];
+
+      while (stack.length > 0) {
+        const cy = stack.pop();
+        const cx = stack.pop();
+        if (cx < 0 || cy < 0 || cx >= w || cy >= h) continue;
+        const pos = cy * w + cx;
+        if (visited[pos]) continue;
+        visited[pos] = 1;
+
+        const p4 = pos * 4;
+        const dr = Math.abs(srcData[p4] - targetR);
+        const dg = Math.abs(srcData[p4 + 1] - targetG);
+        const db = Math.abs(srcData[p4 + 2] - targetB);
+
+        if (dr + dg + db <= tol) {
+          // Cut out pixel by setting mask alpha to 0
+          maskData[p4 + 3] = 0;
+
+          if (cx > 0) stack.push(cx - 1, cy);
+          if (cx < w - 1) stack.push(cx + 1, cy);
+          if (cy > 0) stack.push(cx, cy - 1);
+          if (cy < h - 1) stack.push(cx, cy + 1);
+        }
+      }
+
+      mCtx.putImageData(maskImg, 0, 0);
+      saveMaskSnapshot();
+      processImageAndUpdate();
+      showMessage('Na-cutout ang magkakaparehong kulay mula sa Magic Cut click.', 'success');
+    }
+
+    // --- Erase Brush Stroke on Mask ---
+    function eraseBrushSegment(x1, y1, x2, y2) {
+      if (!state.maskCanvas) return;
+      const ctx = state.maskCanvas.getContext('2d');
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+      ctx.lineWidth = state.filters.brushSize;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // --- Box Blur Helper for Texture Smoothing & Unsharp Mask ---
+    function applyBoxBlur(canvas, radius) {
+      if (radius <= 0) return canvas;
+      const r = Math.min(8, Math.max(1, Math.round(radius)));
+      const w = canvas.width;
+      const h = canvas.height;
+      const out = document.createElement('canvas');
+      out.width = w;
+      out.height = h;
+      const ctx = out.getContext('2d');
+
+      // Multi-pass downscale/upscale blur for fast responsive fabric smoothing
+      const scale = Math.max(0.25, 1 / (r * 0.75));
+      const sw = Math.max(1, Math.round(w * scale));
+      const sh = Math.max(1, Math.round(h * scale));
+
+      const small = document.createElement('canvas');
+      small.width = sw;
+      small.height = sh;
+      const sCtx = small.getContext('2d');
+      sCtx.imageSmoothingEnabled = true;
+      sCtx.imageSmoothingQuality = 'high';
+      sCtx.drawImage(canvas, 0, 0, sw, sh);
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(small, 0, 0, w, h);
+      return out;
+    }
+
+    // --- Process Source Image + Mask + Color/Texture Adjustments ---
+    function processImageAndUpdate() {
+      if (!state.sourceImage || !state.processedCanvas || !state.maskCanvas) {
+        drawMainCanvas();
+        return;
+      }
+
+      const w = state.sourceWidth;
+      const h = state.sourceHeight;
+      const pCtx = state.processedCanvas.getContext('2d');
+
+      // Base color filter string for canvas 2D
+      const filterStr = `saturate(${state.filters.saturation}%) contrast(${state.filters.contrast}%) brightness(${state.filters.brightness}%)`;
+
+      pCtx.save();
+      pCtx.clearRect(0, 0, w, h);
+      pCtx.filter = filterStr;
+      pCtx.drawImage(state.sourceImage, 0, 0, w, h);
+      pCtx.filter = 'none';
+
+      // Wrinkle / Fabric Texture Smoothing blend
+      if (state.filters.smooth > 0) {
+        const smoothAlpha = Math.min(0.85, (state.filters.smooth / 100) * 0.85);
+        const radius = Math.ceil((state.filters.smooth / 100) * 7);
+        const blurred = applyBoxBlur(state.processedCanvas, radius);
+        pCtx.globalAlpha = smoothAlpha;
+        pCtx.drawImage(blurred, 0, 0, w, h);
+        pCtx.globalAlpha = 1;
+      }
+
+      // Edge Crispness / Subtle Unsharp Mask
+      if (state.filters.sharpness > 0) {
+        const sharpAmount = (state.filters.sharpness / 100) * 0.45;
+        const soft = applyBoxBlur(state.processedCanvas, 2);
+        const mainData = pCtx.getImageData(0, 0, w, h);
+        const softData = soft.getContext('2d').getImageData(0, 0, w, h);
+        const d = mainData.data;
+        const sd = softData.data;
+
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] === 0) continue;
+          d[i] = Math.min(255, Math.max(0, d[i] + (d[i] - sd[i]) * sharpAmount));
+          d[i + 1] = Math.min(255, Math.max(0, d[i + 1] + (d[i + 1] - sd[i + 1]) * sharpAmount));
+          d[i + 2] = Math.min(255, Math.max(0, d[i + 2] + (d[i + 2] - sd[i + 2]) * sharpAmount));
+        }
+        pCtx.putImageData(mainData, 0, 0);
+      }
+
+      // Apply cutout mask (destination-in keeps pixels where maskCanvas is opaque)
+      pCtx.globalCompositeOperation = 'destination-in';
+      pCtx.drawImage(state.maskCanvas, 0, 0, w, h);
+      pCtx.restore();
+
+      drawMainCanvas();
+      updateSeamlessRepeatPreview();
+    }
+
+    // --- Pattern Layer Splitter & Component Separator Helpers ---
+    function getActiveCompositeSourceCanvas() {
+      // If separated pieces exist, composite active visible/solo pieces over or alongside base
+      if (!state.processedCanvas) return null;
+      if (!state.separatedPieces || state.separatedPieces.length === 0) {
+        return state.processedCanvas;
+      }
+
+      const w = state.sourceWidth;
+      const h = state.sourceHeight;
+      const comp = document.createElement('canvas');
+      comp.width = w;
+      comp.height = h;
+      const ctx = comp.getContext('2d');
+
+      const anySolo = state.separatedPieces.some((p) => p.solo);
+      for (const piece of state.separatedPieces) {
+        const shouldRender = anySolo ? piece.solo : piece.visible;
+        if (!shouldRender || !piece.canvas) continue;
+
+        ctx.save();
+        if (piece.hueRotate && piece.hueRotate !== 0) {
+          ctx.filter = `hue-rotate(${piece.hueRotate}deg)`;
+        }
+        ctx.drawImage(
+          piece.canvas,
+          piece.bounds.x + (piece.offsetX || 0),
+          piece.bounds.y + (piece.offsetY || 0)
+        );
+        ctx.restore();
+      }
+
+      return comp;
+    }
+
+    function createPieceFromBounds(sourceCanvas, x, y, w, h, customName = null) {
+      const ix = Math.max(0, Math.min(sourceCanvas.width - 1, Math.floor(x)));
+      const iy = Math.max(0, Math.min(sourceCanvas.height - 1, Math.floor(y)));
+      const iw = Math.max(4, Math.min(sourceCanvas.width - ix, Math.ceil(w)));
+      const ih = Math.max(4, Math.min(sourceCanvas.height - iy, Math.ceil(h)));
+
+      const pCanvas = document.createElement('canvas');
+      pCanvas.width = iw;
+      pCanvas.height = ih;
+      const pCtx = pCanvas.getContext('2d');
+      pCtx.drawImage(sourceCanvas, ix, iy, iw, ih, 0, 0, iw, ih);
+
+      // Verify piece has at least some non-transparent pixels
+      const imgData = pCtx.getImageData(0, 0, iw, ih).data;
+      let nonEmpty = 0;
+      for (let i = 3; i < imgData.length; i += 4) {
+        if (imgData[i] > 15) {
+          nonEmpty++;
+          if (nonEmpty > 12) break;
+        }
+      }
+      if (nonEmpty <= 12) return null;
+
+      // Build small thumbnail preview
+      const thumbC = document.createElement('canvas');
+      thumbC.width = 64;
+      thumbC.height = 64;
+      const tCtx = thumbC.getContext('2d');
+      const scale = Math.min(64 / iw, 64 / ih);
+      const dw = Math.max(1, Math.round(iw * scale));
+      const dh = Math.max(1, Math.round(ih * scale));
+      tCtx.drawImage(pCanvas, Math.floor((64 - dw) / 2), Math.floor((64 - dh) / 2), dw, dh);
+
+      state.pieceCounter += 1;
+      return {
+        id: `piece_${Date.now()}_${state.pieceCounter}`,
+        name: customName || `Pattern #${state.pieceCounter}`,
+        canvas: pCanvas,
+        thumbUrl: thumbC.toDataURL('image/png'),
+        visible: true,
+        solo: false,
+        hueRotate: 0,
+        offsetX: 0,
+        offsetY: 0,
+        bounds: { x: ix, y: iy, w: iw, h: ih },
+      };
+    }
+
+    function autoSegmentPatternMotifs() {
+      if (!state.processedCanvas) {
+        showMessage('Mag-upload muna ng shirt/pattern image bago mag-Auto Split.', 'error');
+        return;
+      }
+
+      // Downsample analysis grid for fast connected-component detection on large images
+      const maxDim = 360;
+      const srcW = state.sourceWidth;
+      const srcH = state.sourceHeight;
+      const scale = Math.min(1, maxDim / Math.max(srcW, srcH));
+      const gw = Math.max(24, Math.round(srcW * scale));
+      const gh = Math.max(24, Math.round(srcH * scale));
+
+      const workC = document.createElement('canvas');
+      workC.width = gw;
+      workC.height = gh;
+      const wCtx = workC.getContext('2d');
+      wCtx.drawImage(state.processedCanvas, 0, 0, gw, gh);
+      const data = wCtx.getImageData(0, 0, gw, gh).data;
+
+      const minPixels = Math.max(
+        8,
+        Math.round((gw * gh) * (state.splitterSettings.minAreaPct / 100))
+      );
+      const colorThresh = state.splitterSettings.colorSensitivity * 3;
+      const visited = new Uint8Array(gw * gh);
+      const candidates = [];
+
+      for (let y = 0; y < gh; y++) {
+        for (let x = 0; x < gw; x++) {
+          const startIdx = y * gw + x;
+          if (visited[startIdx]) continue;
+          const p4 = startIdx * 4;
+          if (data[p4 + 3] < 25) {
+            visited[startIdx] = 1;
+            continue;
+          }
+
+          // BFS / stack flood-fill over connected non-transparent similar-color pixels
+          const seedR = data[p4];
+          const seedG = data[p4 + 1];
+          const seedB = data[p4 + 2];
+
+          const stack = [x, y];
+          let count = 0;
+          let minX = x, maxX = x, minY = y, maxY = y;
+
+          while (stack.length > 0) {
+            const cy = stack.pop();
+            const cx = stack.pop();
+            if (cx < 0 || cy < 0 || cx >= gw || cy >= gh) continue;
+            const pos = cy * gw + cx;
+            if (visited[pos]) continue;
+
+            const idx = pos * 4;
+            if (data[idx + 3] < 25) {
+              visited[pos] = 1;
+              continue;
+            }
+
+            const dist =
+              Math.abs(data[idx] - seedR) +
+              Math.abs(data[idx + 1] - seedG) +
+              Math.abs(data[idx + 2] - seedB);
+
+            if (dist <= colorThresh) {
+              visited[pos] = 1;
+              count++;
+              if (cx < minX) minX = cx;
+              if (cx > maxX) maxX = cx;
+              if (cy < minY) minY = cy;
+              if (cy > maxY) maxY = cy;
+
+              if (cx > 0) stack.push(cx - 1, cy);
+              if (cx < gw - 1) stack.push(cx + 1, cy);
+              if (cy > 0) stack.push(cx, cy - 1);
+              if (cy < gh - 1) stack.push(cx, cy + 1);
+            }
+          }
+
+          if (count >= minPixels) {
+            candidates.push({
+              count,
+              x: Math.floor(minX / scale),
+              y: Math.floor(minY / scale),
+              w: Math.max(8, Math.ceil((maxX - minX + 1) / scale)),
+              h: Math.max(8, Math.ceil((maxY - minY + 1) / scale)),
+            });
+          }
+        }
+      }
+
+      if (candidates.length === 0) {
+        showMessage('Walang nahanap na motif sa kasalukuyang Min Motif Size / Sensitivity. Babaan ang Min Motif Size.', 'info');
+        return;
+      }
+
+      // Sort largest motifs first and cap at 18 pieces to protect browser memory
+      candidates.sort((a, b) => b.count - a.count);
+      const selected = candidates.slice(0, 18);
+
+      const newPieces = [];
+      for (const box of selected) {
+        const piece = createPieceFromBounds(state.processedCanvas, box.x, box.y, box.w, box.h);
+        if (piece) newPieces.push(piece);
+      }
+
+      if (newPieces.length > 0) {
+        state.separatedPieces = newPieces;
+        renderSeparatedPatternsList();
+        drawMainCanvas();
+        updateSeamlessRepeatPreview();
+        showMessage(`Nahiwalay sa ${newPieces.length} pattern pieces! Pwede mo nang i-toggle, i-recolor, o i-export nang hiwalay.`, 'success');
+      }
+    }
+
+    function splitManualBoxToPiece(box) {
+      if (!state.processedCanvas || !box) return;
+      if (box.w < 12 || box.h < 12) return;
+
+      const piece = createPieceFromBounds(state.processedCanvas, box.x, box.y, box.w, box.h);
+      if (!piece) {
+        showMessage('Walang laman o transparent ang napiling box area.', 'info');
+        return;
+      }
+
+      state.separatedPieces.push(piece);
+      renderSeparatedPatternsList();
+      drawMainCanvas();
+      updateSeamlessRepeatPreview();
+      showMessage(`Naidagdag ang "${piece.name}" (${piece.bounds.w}×${piece.bounds.h} px) sa Separated Patterns.`, 'success');
+    }
+
+    function promotePieceToSeamlessStage(pieceId) {
+      const piece = state.separatedPieces.find((p) => p.id === pieceId);
+      if (!piece) return;
+
+      state.cropBox = {
+        x: Math.max(0, Math.min(state.sourceWidth - 10, piece.bounds.x + (piece.offsetX || 0))),
+        y: Math.max(0, Math.min(state.sourceHeight - 10, piece.bounds.y + (piece.offsetY || 0))),
+        w: Math.min(state.sourceWidth, piece.bounds.w),
+        h: Math.min(state.sourceHeight, piece.bounds.h),
+      };
+      setCropModeUI('tile');
+      state.cropMode = 'tile';
+      updateCropBoxReadout();
+      drawMainCanvas();
+      updateSeamlessRepeatPreview();
+      showMessage(`Naipadala ang "${piece.name}" sa Seamless Tile / 8K Export stage.`, 'success');
+    }
+
+    async function exportSinglePiece300Dpi(pieceId) {
+      const piece = state.separatedPieces.find((p) => p.id === pieceId);
+      if (!piece || !piece.canvas) return;
+
+      try {
+        const { widthPx, heightPx } = computeTargetDimensions();
+        // Preserve piece aspect ratio inside target resolution box
+        const aspect = piece.canvas.width / piece.canvas.height;
+        let outW = widthPx;
+        let outH = Math.round(outW / aspect);
+        if (outH > heightPx) {
+          outH = heightPx;
+          outW = Math.round(outH * aspect);
+        }
+
+        const outC = document.createElement('canvas');
+        outC.width = Math.max(1, outW);
+        outC.height = Math.max(1, outH);
+        const ctx = outC.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        ctx.save();
+        if (state.mirrorSublimation) {
+          ctx.translate(outC.width, 0);
+          ctx.scale(-1, 1);
+        }
+        if (piece.hueRotate) {
+          ctx.filter = `hue-rotate(${piece.hueRotate}deg)`;
+        }
+        ctx.drawImage(piece.canvas, 0, 0, outC.width, outC.height);
+        ctx.restore();
+
+        const blob = await new Promise((res) => outC.toBlob(res, 'image/png'));
+        const buf = await blob.arrayBuffer();
+        const dpiBuf = inject300DpiPhysChunk(buf, 300);
+        const finalBlob = new Blob([dpiBuf], { type: 'image/png' });
+
+        const safeName = piece.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+        const filename = `kenworks-piece-${safeName}_${outC.width}x${outC.height}_300DPI.png`;
+        const url = URL.createObjectURL(finalBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+        showMessage(`Na-export ang "${filename}" @ 300 DPI.`, 'success');
+      } catch (err) {
+        console.error(err);
+        showMessage('Nagkaproblema sa pag-export ng pattern piece.', 'error');
+      }
+    }
+
+    async function exportAllPiecesBatch300Dpi() {
+      if (!state.separatedPieces.length) return;
+      for (let i = 0; i < state.separatedPieces.length; i++) {
+        await exportSinglePiece300Dpi(state.separatedPieces[i].id);
+        await new Promise((r) => setTimeout(r, 180));
+      }
+      showMessage(`Na-export lahat ng ${state.separatedPieces.length} separated pattern pieces @ 300 DPI.`, 'success');
+    }
+
+    function renderSeparatedPatternsList() {
+      const pieces = state.separatedPieces;
+      dom.patternCountBadge.textContent = `${pieces.length} ${pieces.length === 1 ? 'Piece' : 'Pieces'}`;
+      dom.exportAllPiecesBtn.disabled = pieces.length === 0;
+      dom.clearPiecesBtn.disabled = pieces.length === 0;
+
+      if (!pieces.length) {
+        dom.separatedPatternsList.innerHTML = '';
+        dom.separatedPatternsList.appendChild(dom.emptyPiecesHint);
+        return;
+      }
+
+      dom.separatedPatternsList.innerHTML = '';
+      for (const piece of pieces) {
+        const card = document.createElement('div');
+        card.className = 'bg-studio-card border border-studio-border rounded-xl p-2.5 space-y-2';
+
+        card.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <div class="w-12 h-12 rounded-lg checkerboard-sm border border-studio-border overflow-hidden shrink-0 flex items-center justify-center">
+              <img src="${piece.thumbUrl}" alt="${piece.name}" class="max-w-full max-h-full object-contain" style="filter: hue-rotate(${piece.hueRotate || 0}deg);" />
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <input type="text" data-piece-name="${piece.id}" value="${piece.name.replace(/"/g, '&quot;')}" class="w-full bg-studio-panel border border-studio-border rounded-lg px-2 py-1 text-xs font-semibold text-white focus:outline-none focus:border-cyan-500" />
+              <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                <span>${piece.bounds.w}×${piece.bounds.h} px</span>
+                <span>Hue: ${piece.hueRotate || 0}°</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-1.5">
+            <button type="button" data-action="toggle-vis" data-id="${piece.id}" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-medium border transition ${piece.visible ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-studio-panel border-studio-border text-slate-400'}">
+              ${piece.visible ? '👁 Visible' : '🚫 Hidden'}
+            </button>
+            <button type="button" data-action="toggle-solo" data-id="${piece.id}" class="py-1.5 px-2 rounded-lg text-[11px] font-mono font-semibold border transition ${piece.solo ? 'bg-amber-500/20 border-amber-400 text-amber-200' : 'bg-studio-panel border-studio-border text-slate-300 hover:text-white'}">
+              Solo
+            </button>
+            <button type="button" data-action="delete" data-id="${piece.id}" class="py-1.5 px-2 rounded-lg text-[11px] font-medium bg-studio-panel hover:bg-rose-950/60 border border-studio-border text-rose-300 transition" title="Remove piece">
+              ✕
+            </button>
+          </div>
+
+          <div class="space-y-1 pt-0.5">
+            <div class="flex justify-between text-[10px] text-slate-400">
+              <span>Recolor / Hue Shift</span>
+              <span class="font-mono text-cyan-300">${piece.hueRotate || 0}°</span>
+            </div>
+            <input type="range" min="-180" max="180" value="${piece.hueRotate || 0}" data-hue-id="${piece.id}" class="studio-slider" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+            <button type="button" data-action="to-stage" data-id="${piece.id}" class="py-1.5 px-2 rounded-lg bg-studio-panel hover:bg-slate-800 border border-studio-border text-[11px] font-medium text-fuchsia-300 transition">
+              Use in Tile/8K
+            </button>
+            <button type="button" data-action="export-one" data-id="${piece.id}" class="py-1.5 px-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-[11px] font-semibold text-cyan-200 transition">
+              Export 300 DPI
+            </button>
+          </div>
+        `;
+
+        dom.separatedPatternsList.appendChild(card);
+      }
+
+      // Wire delegated events for piece cards
+      dom.separatedPatternsList.querySelectorAll('[data-piece-name]').forEach((input) => {
+        input.addEventListener('change', (e) => {
+          const p = state.separatedPieces.find((item) => item.id === e.target.dataset.pieceName);
+          if (p) p.name = e.target.value.trim() || p.name;
+        });
+      });
+
+      dom.separatedPatternsList.querySelectorAll('[data-hue-id]').forEach((slider) => {
+        slider.addEventListener('input', (e) => {
+          const p = state.separatedPieces.find((item) => item.id === e.target.dataset.hueId);
+          if (p) {
+            p.hueRotate = Number(e.target.value);
+            renderSeparatedPatternsList();
+            drawMainCanvas();
+            updateSeamlessRepeatPreview();
+          }
+        });
+      });
+
+      dom.separatedPatternsList.querySelectorAll('[data-action]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const action = e.currentTarget.dataset.action;
+          const id = e.currentTarget.dataset.id;
+          const idx = state.separatedPieces.findIndex((item) => item.id === id);
+          if (idx === -1) return;
+          const p = state.separatedPieces[idx];
+
+          if (action === 'toggle-vis') {
+            p.visible = !p.visible;
+            renderSeparatedPatternsList();
+            drawMainCanvas();
+            updateSeamlessRepeatPreview();
+          } else if (action === 'toggle-solo') {
+            const nextSolo = !p.solo;
+            state.separatedPieces.forEach((item) => (item.solo = false));
+            p.solo = nextSolo;
+            renderSeparatedPatternsList();
+            drawMainCanvas();
+            updateSeamlessRepeatPreview();
+          } else if (action === 'delete') {
+            state.separatedPieces.splice(idx, 1);
+            renderSeparatedPatternsList();
+            drawMainCanvas();
+            updateSeamlessRepeatPreview();
+          } else if (action === 'to-stage') {
+            promotePieceToSeamlessStage(id);
+          } else if (action === 'export-one') {
+            exportSinglePiece300Dpi(id);
+          }
+        });
+      });
+    }
+
+    // --- Crop Box Management ---
+    function resetCropBoxForMode(mode) {
+      state.cropMode = mode;
+      const w = state.sourceWidth;
+      const h = state.sourceHeight;
+      if (!w || !h) return;
+
+      if (mode === 'full') {
+        state.cropBox = { x: 0, y: 0, w, h };
+        dom.cropModeDesc.innerHTML = '<strong class="text-slate-200">Full Shirt:</strong> Kinukuha ang buong canvas area ng sublimation shirt/mockup.';
+      } else if (mode === 'region') {
+        const rw = Math.round(w * 0.65);
+        const rh = Math.round(h * 0.65);
+        state.cropBox = {
+          x: Math.round((w - rw) / 2),
+          y: Math.round((h - rh) / 2),
+          w: rw,
+          h: rh,
+        };
+        dom.cropModeDesc.innerHTML = '<strong class="text-slate-200">Region Crop:</strong> I-drag o i-resize ang selection box sa partikular na pattern area ng shirt.';
+      } else if (mode === 'tile') {
+        const side = Math.round(Math.min(w, h) * 0.45);
+        state.cropBox = {
+          x: Math.round((w - side) / 2),
+          y: Math.round((h - side) / 2),
+          w: side,
+          h: side,
+        };
+        dom.cropModeDesc.innerHTML = '<strong class="text-slate-200">Tile Maker:</strong> Pumili ng square/pattern motif upang i-test sa Seamless Repeat Grid sa ibaba.';
+      }
+
+      applyAspectRatioToCropBox();
+      updateCropBoxReadout();
+      drawMainCanvas();
+      updateSeamlessRepeatPreview();
+    }
+
+    function applyAspectRatioToCropBox() {
+      if (!state.sourceWidth || !state.sourceHeight) return;
+      if (state.aspectPreset === 'free') return;
+
+      const parts = state.aspectPreset.split(':').map(Number);
+      const ratio = parts[0] / parts[1];
+      let nw = state.cropBox.w;
+      let nh = Math.round(nw / ratio);
+
+      if (nh > state.sourceHeight) {
+        nh = state.sourceHeight;
+        nw = Math.round(nh * ratio);
+      }
+      if (nw > state.sourceWidth) {
+        nw = state.sourceWidth;
+        nh = Math.round(nw / ratio);
+      }
+
+      const cx = state.cropBox.x + state.cropBox.w / 2;
+      const cy = state.cropBox.y + state.cropBox.h / 2;
+      state.cropBox = {
+        x: Math.max(0, Math.min(state.sourceWidth - nw, Math.round(cx - nw / 2))),
+        y: Math.max(0, Math.min(state.sourceHeight - nh, Math.round(cy - nh / 2))),
+        w: Math.max(20, nw),
+        h: Math.max(20, nh),
+      };
+    }
+
+    function updateCropBoxReadout() {
+      const b = state.cropBox;
+      dom.cropBoxInfo.textContent = `Box: ${Math.round(b.w)} × ${Math.round(b.h)} px`;
+    }
+
+    // --- Main Canvas Sizing & Rendering ---
+    function resizeMainCanvas() {
+      const rect = dom.mainCanvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dom.mainCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      dom.mainCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      mainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawMainCanvas();
+    }
+
+    function fitViewToCanvas() {
+      if (!state.sourceWidth || !state.sourceHeight) return;
+      const rect = dom.mainCanvas.parentElement.getBoundingClientRect();
+      const pad = 36;
+      const availW = Math.max(80, rect.width - pad * 2);
+      const availH = Math.max(80, rect.height - pad * 2);
+      const scale = Math.min(availW / state.sourceWidth, availH / state.sourceHeight, 1.5);
+      state.viewScale = Number(scale.toFixed(2));
+      state.viewOffsetX = Math.round((rect.width - state.sourceWidth * state.viewScale) / 2);
+      state.viewOffsetY = Math.round((rect.height - state.sourceHeight * state.viewScale) / 2);
+      dom.zoomLabel.textContent = `${Math.round(state.viewScale * 100)}%`;
+      drawMainCanvas();
+    }
+
+    function setZoom(newScale, anchorX = null, anchorY = null) {
+      if (!state.sourceImage) return;
+      const rect = dom.mainCanvas.parentElement.getBoundingClientRect();
+      const ax = anchorX !== null ? anchorX : rect.width / 2;
+      const ay = anchorY !== null ? anchorY : rect.height / 2;
+
+      const clamped = Math.max(0.15, Math.min(6, newScale));
+      const worldX = (ax - state.viewOffsetX) / state.viewScale;
+      const worldY = (ay - state.viewOffsetY) / state.viewScale;
+
+      state.viewScale = Number(clamped.toFixed(2));
+      state.viewOffsetX = ax - worldX * state.viewScale;
+      state.viewOffsetY = ay - worldY * state.viewScale;
+      dom.zoomLabel.textContent = `${Math.round(state.viewScale * 100)}%`;
+      drawMainCanvas();
+    }
+
+    function screenToImageCoords(clientX, clientY) {
+      const rect = dom.mainCanvas.getBoundingClientRect();
+      const sx = clientX - rect.left;
+      const sy = clientY - rect.top;
+      return {
+        sx,
+        sy,
+        ix: (sx - state.viewOffsetX) / state.viewScale,
+        iy: (sy - state.viewOffsetY) / state.viewScale,
+      };
+    }
+
+    function getCropHandlesScreen() {
+      const b = state.cropBox;
+      const x1 = state.viewOffsetX + b.x * state.viewScale;
+      const y1 = state.viewOffsetY + b.y * state.viewScale;
+      const x2 = x1 + b.w * state.viewScale;
+      const y2 = y1 + b.h * state.viewScale;
+      return {
+        nw: { x: x1, y: y1 },
+        ne: { x: x2, y: y1 },
+        sw: { x: x1, y: y2 },
+        se: { x: x2, y: y2 },
+        x1, y1, x2, y2
+      };
+    }
+
+    function drawMainCanvas() {
+      const rect = dom.mainCanvas.parentElement.getBoundingClientRect();
+      mainCtx.clearRect(0, 0, rect.width, rect.height);
+
+      if (!state.processedCanvas) return;
+
+      const activeLayerCanvas = getActiveCompositeSourceCanvas() || state.processedCanvas;
+
+      mainCtx.save();
+      mainCtx.translate(state.viewOffsetX, state.viewOffsetY);
+      mainCtx.scale(state.viewScale, state.viewScale);
+
+      // Draw processed shirt/pattern image or active separated pieces composite
+      mainCtx.drawImage(activeLayerCanvas, 0, 0);
+
+      // Draw manual split draft box if dragging
+      if (state.splitDraftBox) {
+        const sb = state.splitDraftBox;
+        mainCtx.strokeStyle = '#f472b6';
+        mainCtx.lineWidth = 2 / state.viewScale;
+        mainCtx.fillStyle = 'rgba(236, 72, 153, 0.16)';
+        mainCtx.fillRect(sb.x, sb.y, sb.w, sb.h);
+        mainCtx.strokeRect(sb.x, sb.y, sb.w, sb.h);
+      }
+
+      // Dim outside crop box so user sees extracted region clearly
+      const b = state.cropBox;
+      mainCtx.fillStyle = 'rgba(7, 10, 18, 0.58)';
+      // Top
+      mainCtx.fillRect(0, 0, state.sourceWidth, b.y);
+      // Bottom
+      mainCtx.fillRect(0, b.y + b.h, state.sourceWidth, state.sourceHeight - (b.y + b.h));
+      // Left
+      mainCtx.fillRect(0, b.y, b.x, b.h);
+      // Right
+      mainCtx.fillRect(b.x + b.w, b.y, state.sourceWidth - (b.x + b.w), b.h);
+
+      mainCtx.restore();
+
+      // Draw crisp crop box border & corner handles in screen space
+      const hPts = getCropHandlesScreen();
+      mainCtx.save();
+      mainCtx.strokeStyle = '#22d3ee';
+      mainCtx.lineWidth = 2;
+      mainCtx.setLineDash([6, 4]);
+      mainCtx.strokeRect(hPts.x1, hPts.y1, hPts.x2 - hPts.x1, hPts.y2 - hPts.y1);
+      mainCtx.setLineDash([]);
+
+      // Draw 4 corner resize handles
+      const handleSize = 10;
+      for (const key of ['nw', 'ne', 'sw', 'se']) {
+        const pt = hPts[key];
+        mainCtx.fillStyle = '#06b6d4';
+        mainCtx.strokeStyle = '#090d16';
+        mainCtx.lineWidth = 2;
+        mainCtx.beginPath();
+        mainCtx.roundRect(pt.x - handleSize / 2, pt.y - handleSize / 2, handleSize, handleSize, 3);
+        mainCtx.fill();
+        mainCtx.stroke();
+      }
+      mainCtx.restore();
+    }
+
+    // --- Extract Cropped Pattern Tile with Optional Seamless Edge Blend ---
+    function extractCroppedTileCanvas(outW = 320, outH = 320, applyBlend = true) {
+      const tile = document.createElement('canvas');
+      tile.width = Math.max(1, Math.round(outW));
+      tile.height = Math.max(1, Math.round(outH));
+      const ctx = tile.getContext('2d');
+
+      const sourceLayer = getActiveCompositeSourceCanvas() || state.processedCanvas;
+      if (!sourceLayer) return tile;
+
+      const b = state.cropBox;
+      const sx = Math.max(0, b.x);
+      const sy = Math.max(0, b.y);
+      const sw = Math.max(1, Math.min(state.sourceWidth - sx, b.w));
+      const sh = Math.max(1, Math.min(state.sourceHeight - sy, b.h));
+
+      ctx.save();
+      if (state.mirrorSublimation) {
+        ctx.translate(tile.width, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(sourceLayer, sx, sy, sw, sh, 0, 0, tile.width, tile.height);
+      ctx.restore();
+
+      // Seamless edge blending (offset wrap cross-fade to reduce visible tile seams)
+      if (applyBlend && state.seamBlend > 0) {
+        const blendRatio = state.seamBlend / 100;
+        const bw = Math.max(1, Math.round(tile.width * blendRatio));
+        const bh = Math.max(1, Math.round(tile.height * blendRatio));
+
+        const offsetC = document.createElement('canvas');
+        offsetC.width = tile.width;
+        offsetC.height = tile.height;
+        const oCtx = offsetC.getContext('2d');
+
+        // Shift by half width & half height to blend seam boundary smoothly
+        const halfW = Math.floor(tile.width / 2);
+        const halfH = Math.floor(tile.height / 2);
+        oCtx.drawImage(tile, 0, 0, tile.width, tile.height, halfW, halfH, tile.width, tile.height);
+        oCtx.drawImage(tile, 0, 0, tile.width, tile.height, halfW - tile.width, halfH, tile.width, tile.height);
+        oCtx.drawImage(tile, 0, 0, tile.width, tile.height, halfW, halfH - tile.height, tile.width, tile.height);
+        oCtx.drawImage(tile, 0, 0, tile.width, tile.height, halfW - tile.width, halfH - tile.height, tile.width, tile.height);
+
+        // Feather-mask the shifted seam band and composite over base tile
+        const seamMask = document.createElement('canvas');
+        seamMask.width = tile.width;
+        seamMask.height = tile.height;
+        const mCtx = seamMask.getContext('2d');
+        mCtx.fillStyle = 'rgba(255,255,255,0.65)';
+        mCtx.fillRect(halfW - bw, 0, bw * 2, tile.height);
+        mCtx.fillRect(0, halfH - bh, tile.width, bh * 2);
+
+        const maskedPatch = document.createElement('canvas');
+        maskedPatch.width = tile.width;
+        maskedPatch.height = tile.height;
+        const mpCtx = maskedPatch.getContext('2d');
+        mpCtx.drawImage(offsetC, 0, 0);
+        mpCtx.globalCompositeOperation = 'destination-in';
+        mpCtx.drawImage(seamMask, 0, 0);
+
+        // Shift back so seam blends naturally across tile edges
+        ctx.save();
+        ctx.globalAlpha = 0.55;
+        ctx.drawImage(maskedPatch, halfW, halfH);
+        ctx.drawImage(maskedPatch, halfW - tile.width, halfH);
+        ctx.drawImage(maskedPatch, halfW, halfH - tile.height);
+        ctx.drawImage(maskedPatch, halfW - tile.width, halfH - tile.height);
+        ctx.restore();
+      }
+
+      return tile;
+    }
+
+    // --- Update 1x1 / 2x2 / 3x3 Seamless Repeat Grid Preview ---
+    function updateSeamlessRepeatPreview() {
+      const n = state.repeatGrid;
+      dom.repeatPreviewContainer.innerHTML = '';
+      dom.repeatPreviewContainer.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
+      dom.repeatPreviewContainer.style.gridTemplateRows = `repeat(${n}, minmax(0, 1fr))`;
+
+      if (!state.processedCanvas) return;
+
+      const singleTile = extractCroppedTileCanvas(260, 260, true);
+      const totalCells = n * n;
+
+      for (let i = 0; i < totalCells; i++) {
+        const cellCanvas = document.createElement('canvas');
+        cellCanvas.width = singleTile.width;
+        cellCanvas.height = singleTile.height;
+        cellCanvas.className = 'w-full h-full object-cover block';
+        cellCanvas.getContext('2d').drawImage(singleTile, 0, 0);
+        dom.repeatPreviewContainer.appendChild(cellCanvas);
+      }
+    }
+
+    // --- Pointer Events for Pan, Zoom, Crop Box Drag/Resize, Wand, & Erase Brush ---
+    dom.mainCanvas.addEventListener('pointerdown', (e) => {
+      if (!state.sourceImage) return;
+      dom.mainCanvas.setPointerCapture(e.pointerId);
+      const pt = screenToImageCoords(e.clientX, e.clientY);
+
+      state.pointer.isDown = true;
+      state.pointer.startX = pt.sx;
+      state.pointer.startY = pt.sy;
+      state.pointer.origOffsetX = state.viewOffsetX;
+      state.pointer.origOffsetY = state.viewOffsetY;
+      state.pointer.origBox = { ...state.cropBox };
+      state.pointer.lastImgX = pt.ix;
+      state.pointer.lastImgY = pt.iy;
+
+      if (state.activeTool === 'wand') {
+        applyMagicWandCutout(pt.ix, pt.iy);
+        state.pointer.isDown = false;
+        return;
+      }
+
+      if (state.activeTool === 'splitBox') {
+        state.pointer.mode = 'splitBox';
+        state.splitDraftBox = { x: pt.ix, y: pt.iy, w: 1, h: 1 };
+        return;
+      }
+
+      if (state.activeTool === 'brush') {
+        state.pointer.mode = 'brush';
+        eraseBrushSegment(pt.ix, pt.iy, pt.ix + 0.1, pt.iy + 0.1);
+        processImageAndUpdate();
+        return;
+      }
+
+      // Check corner resize handles first
+      const handles = getCropHandlesScreen();
+      for (const key of ['nw', 'ne', 'sw', 'se']) {
+        const hp = handles[key];
+        if (Math.hypot(pt.sx - hp.x, pt.sy - hp.y) <= 14) {
+          state.pointer.mode = 'resizeCrop';
+          state.pointer.handle = key;
+          return;
+        }
+      }
+
+      // Check if inside crop box -> move crop box (switches to region mode automatically)
+      const b = state.cropBox;
+      if (pt.ix >= b.x && pt.ix <= b.x + b.w && pt.iy >= b.y && pt.iy <= b.y + b.h) {
+        if (state.cropMode === 'full') {
+          setCropModeUI('region');
+          state.cropMode = 'region';
+        }
+        state.pointer.mode = 'moveCrop';
+        return;
+      }
+
+      // Otherwise pan canvas
+      state.pointer.mode = 'pan';
+    });
+
+    dom.mainCanvas.addEventListener('pointermove', (e) => {
+      if (!state.pointer.isDown || !state.sourceImage) return;
+      const pt = screenToImageCoords(e.clientX, e.clientY);
+
+      if (state.pointer.mode === 'pan') {
+        state.viewOffsetX = state.pointer.origOffsetX + (pt.sx - state.pointer.startX);
+        state.viewOffsetY = state.pointer.origOffsetY + (pt.sy - state.pointer.startY);
+        drawMainCanvas();
+        return;
+      }
+
+      if (state.pointer.mode === 'brush') {
+        eraseBrushSegment(state.pointer.lastImgX, state.pointer.lastImgY, pt.ix, pt.iy);
+        state.pointer.lastImgX = pt.ix;
+        state.pointer.lastImgY = pt.iy;
+        processImageAndUpdate();
+        return;
+      }
+
+      if (state.pointer.mode === 'splitBox' && state.splitDraftBox) {
+        const x0 = state.pointer.lastImgX;
+        const y0 = state.pointer.lastImgY;
+        const x1 = Math.max(0, Math.min(state.sourceWidth, pt.ix));
+        const y1 = Math.max(0, Math.min(state.sourceHeight, pt.iy));
+        state.splitDraftBox = {
+          x: Math.round(Math.min(x0, x1)),
+          y: Math.round(Math.min(y0, y1)),
+          w: Math.max(1, Math.round(Math.abs(x1 - x0))),
+          h: Math.max(1, Math.round(Math.abs(y1 - y0))),
+        };
+        drawMainCanvas();
+        return;
+      }
+
+      const dxImg = (pt.sx - state.pointer.startX) / state.viewScale;
+      const dyImg = (pt.sy - state.pointer.startY) / state.viewScale;
+      const ob = state.pointer.origBox;
+
+      if (state.pointer.mode === 'moveCrop') {
+        const nx = Math.max(0, Math.min(state.sourceWidth - ob.w, Math.round(ob.x + dxImg)));
+        const ny = Math.max(0, Math.min(state.sourceHeight - ob.h, Math.round(ob.y + dyImg)));
+        state.cropBox = { x: nx, y: ny, w: ob.w, h: ob.h };
+        updateCropBoxReadout();
+        drawMainCanvas();
+        return;
+      }
+
+      if (state.pointer.mode === 'resizeCrop') {
+        let x1 = ob.x;
+        let y1 = ob.y;
+        let x2 = ob.x + ob.w;
+        let y2 = ob.y + ob.h;
+        const hKey = state.pointer.handle;
+
+        if (hKey.includes('w')) x1 = Math.max(0, Math.min(x2 - 30, ob.x + dxImg));
+        if (hKey.includes('e')) x2 = Math.min(state.sourceWidth, Math.max(x1 + 30, ob.x + ob.w + dxImg));
+        if (hKey.includes('n')) y1 = Math.max(0, Math.min(y2 - 30, ob.y + dyImg));
+        if (hKey.includes('s')) y2 = Math.min(state.sourceHeight, Math.max(y1 + 30, ob.y + ob.h + dyImg));
+
+        // Maintain aspect ratio if selected
+        if (state.aspectPreset !== 'free') {
+          const parts = state.aspectPreset.split(':').map(Number);
+          const ratio = parts[0] / parts[1];
+          const curW = x2 - x1;
+          const curH = y2 - y1;
+          if (curW / curH > ratio) {
+            x2 = Math.min(state.sourceWidth, x1 + curH * ratio);
+          } else {
+            y2 = Math.min(state.sourceHeight, y1 + curW / ratio);
+          }
+        }
+
+        state.cropBox = {
+          x: Math.round(x1),
+          y: Math.round(y1),
+          w: Math.max(30, Math.round(x2 - x1)),
+          h: Math.max(30, Math.round(y2 - y1)),
+        };
+        updateCropBoxReadout();
+        drawMainCanvas();
+      }
+    });
+
+    dom.mainCanvas.addEventListener('pointerup', (e) => {
+      if (!state.pointer.isDown) return;
+      state.pointer.isDown = false;
+      try { dom.mainCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+
+      if (state.pointer.mode === 'brush') {
+        saveMaskSnapshot();
+      }
+      if (state.pointer.mode === 'splitBox' && state.splitDraftBox) {
+        const finalized = { ...state.splitDraftBox };
+        state.splitDraftBox = null;
+        splitManualBoxToPiece(finalized);
+      }
+      if (state.pointer.mode === 'moveCrop' || state.pointer.mode === 'resizeCrop') {
+        updateSeamlessRepeatPreview();
+      }
+      state.pointer.mode = null;
+      state.pointer.handle = null;
+    });
+
+    dom.mainCanvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      if (!state.sourceImage) return;
+      const rect = dom.mainCanvas.getBoundingClientRect();
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      setZoom(state.viewScale * factor, e.clientX - rect.left, e.clientY - rect.top);
+    }, { passive: false });
+
+    // --- Resolution & 300 DPI Calculations ---
+    function computeTargetDimensions() {
+      const preset = state.resolutionPreset;
+      let widthPx = 7680;
+      let heightPx = 4320;
+
+      if (preset === '8k_ultra') {
+        widthPx = 7680;
+        heightPx = 4320;
+      } else if (preset === '8k_square') {
+        widthPx = 7680;
+        heightPx = 7680;
+      } else if (preset === '24x36_300') {
+        widthPx = 24 * 300; // 7200
+        heightPx = 36 * 300; // 10800
+      } else if (preset === 'a3_300') {
+        widthPx = 3508;
+        heightPx = 4961;
+      } else if (preset === '4k_uhd') {
+        widthPx = 3840;
+        heightPx = 2160;
+      } else if (preset === 'custom_300') {
+        const wVal = Math.max(0.5, Number(dom.physWidthInput.value) || 24);
+        const hVal = Math.max(0.5, Number(dom.physHeightInput.value) || 36);
+        if (state.unit === 'in') {
+          widthPx = Math.round(wVal * 300);
+          heightPx = Math.round(hVal * 300);
+        } else {
+          // 1 inch = 2.54 cm -> 300 DPI / 2.54 = 118.110236 px/cm
+          widthPx = Math.round((wVal / 2.54) * 300);
+          heightPx = Math.round((hVal / 2.54) * 300);
+        }
+      }
+
+      // Guard against extreme browser memory limits (> 14000 px on a side)
+      const maxSide = 14000;
+      if (widthPx > maxSide || heightPx > maxSide) {
+        const s = Math.min(maxSide / widthPx, maxSide / heightPx);
+        widthPx = Math.round(widthPx * s);
+        heightPx = Math.round(heightPx * s);
+      }
+
+      const inchesW = (widthPx / 300).toFixed(2);
+      const inchesH = (heightPx / 300).toFixed(2);
+      return { widthPx, heightPx, inchesW, inchesH };
+    }
+
+    function updateResolutionReadout() {
+      const { widthPx, heightPx, inchesW, inchesH } = computeTargetDimensions();
+      dom.targetPxLabel.textContent = `${widthPx} × ${heightPx} px`;
+      dom.targetInchLabel.textContent = `${inchesW}" × ${inchesH}"`;
+    }
+
+    // --- PNG 300 DPI Metadata Injection (pHYs Chunk) ---
+    // PNG stores pixels per meter in a 'pHYs' chunk (4 bytes X, 4 bytes Y, 1 byte unit=1 for meter).
+    // 300 DPI = 300 / 0.0254 = 11811.0236 -> 11811 pixels per meter.
+    function inject300DpiPhysChunk(pngArrayBuffer, dpi = 300) {
+      const bytes = new Uint8Array(pngArrayBuffer);
+      const signature = [137, 80, 78, 71, 13, 10, 26, 10];
+      for (let i = 0; i < 8; i++) {
+        if (bytes[i] !== signature[i]) {
+          throw new Error('Invalid PNG signature');
+        }
+      }
+
+      const ppm = Math.round(dpi / 0.0254); // 11811 px/m for 300 DPI
+
+      // Build pHYs chunk: length (4) + type "pHYs" (4) + data (9) + crc (4) = 21 bytes
+      const physChunk = new Uint8Array(21);
+      const view = new DataView(physChunk.buffer);
+
+      view.setUint32(0, 9, false); // Data length = 9 bytes
+      physChunk[4] = 0x70; // 'p'
+      physChunk[5] = 0x48; // 'H'
+      physChunk[6] = 0x59; // 'Y'
+      physChunk[7] = 0x73; // 's'
+
+      view.setUint32(8, ppm, false);  // Pixels per unit, X axis
+      view.setUint32(12, ppm, false); // Pixels per unit, Y axis
+      physChunk[16] = 1;              // Unit specifier: 1 = meter
+
+      // CRC32 over bytes 4..16 (type + data)
+      const crc = computePngCrc32(physChunk, 4, 17);
+      view.setUint32(17, crc, false);
+
+      // Insert pHYs chunk right after IHDR chunk (IHDR ends at offset 8 + 4 + 4 + 13 + 4 = 33)
+      const ihdrEnd = 33;
+      const result = new Uint8Array(bytes.length + physChunk.length);
+      result.set(bytes.subarray(0, ihdrEnd), 0);
+      result.set(physChunk, ihdrEnd);
+      result.set(bytes.subarray(ihdrEnd), ihdrEnd + physChunk.length);
+      return result.buffer;
+    }
+
+    // Standard IEEE 802.3 CRC-32 table for PNG chunks
+    const crcTable = (() => {
+      const tbl = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        tbl[n] = c >>> 0;
+      }
+      return tbl;
+    })();
+
+    function computePngCrc32(buf, start, length) {
+      let crc = 0xffffffff;
+      for (let i = start; i < start + length; i++) {
+        crc = crcTable[(crc ^ buf[i]) & 0xff] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    // --- Chunked Tile Renderer for High-Res 8K / 300 DPI Export ---
+    // Renders output in horizontal/vertical tiles using async yields so UI stays responsive.
+    async function exportHighResPng300Dpi() {
+      if (!state.processedCanvas) {
+        showMessage('Mag-upload muna ng shirt/pattern image bago mag-export.', 'error');
+        return;
+      }
+      if (state.isExporting) return;
+
+      state.isExporting = true;
+      dom.exportPngBtn.disabled = true;
+      dom.exportProgressBox.classList.remove('hidden');
+      dom.exportProgressBar.style.width = '2%';
+      dom.exportProgressPct.textContent = '2%';
+      dom.exportProgressText.textContent = 'Preparing pattern tile...';
+
+      try {
+        const { widthPx, heightPx, inchesW, inchesH } = computeTargetDimensions();
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = widthPx;
+        exportCanvas.height = heightPx;
+        const eCtx = exportCanvas.getContext('2d');
+        eCtx.imageSmoothingEnabled = true;
+        eCtx.imageSmoothingQuality = 'high';
+
+        // Build base single pattern tile at a clean intermediate resolution for fast repeated tiling
+        const gridCount = Number(state.exportTileMode) || 1;
+        const singleTileW = Math.max(1, Math.round(widthPx / gridCount));
+        const singleTileH = Math.max(1, Math.round(heightPx / gridCount));
+        // Extract cropped region from processedCanvas or active separated pieces composite
+        const sourceLayer = getActiveCompositeSourceCanvas() || state.processedCanvas;
+        const b = state.cropBox;
+        const sx = Math.max(0, b.x);
+        const sy = Math.max(0, b.y);
+        const sw = Math.max(1, Math.min(state.sourceWidth - sx, b.w));
+        const sh = Math.max(1, Math.min(state.sourceHeight - sy, b.h));
+
+        const baseTile = document.createElement('canvas');
+        baseTile.width = Math.min(singleTileW, 4096);
+        baseTile.height = Math.min(singleTileH, 4096);
+        const btCtx = baseTile.getContext('2d');
+        btCtx.save();
+        if (state.mirrorSublimation) {
+          btCtx.translate(baseTile.width, 0);
+          btCtx.scale(-1, 1);
+        }
+        btCtx.imageSmoothingEnabled = true;
+        btCtx.imageSmoothingQuality = 'high';
+        btCtx.drawImage(sourceLayer, sx, sy, sw, sh, 0, 0, baseTile.width, baseTile.height);
+        btCtx.restore();
+
+        // Render in safe memory chunks across target output
+        const chunkSize = 1024;
+        const totalChunksX = Math.ceil(widthPx / chunkSize);
+        const totalChunksY = Math.ceil(heightPx / chunkSize);
+        const totalChunks = totalChunksX * totalChunksY;
+        let doneChunks = 0;
+
+        for (let cy = 0; cy < totalChunksY; cy++) {
+          for (let cx = 0; cx < totalChunksX; cx++) {
+            const dx = cx * chunkSize;
+            const dy = cy * chunkSize;
+            const dw = Math.min(chunkSize, widthPx - dx);
+            const dh = Math.min(chunkSize, heightPx - dy);
+
+            if (gridCount === 1) {
+              // Map chunk directly from baseTile
+              const u0 = dx / widthPx;
+              const v0 = dy / heightPx;
+              const u1 = (dx + dw) / widthPx;
+              const v1 = (dy + dh) / heightPx;
+
+              eCtx.drawImage(
+                baseTile,
+                u0 * baseTile.width,
+                v0 * baseTile.height,
+                (u1 - u0) * baseTile.width,
+                (v1 - v0) * baseTile.height,
+                dx,
+                dy,
+                dw,
+                dh
+              );
+            } else {
+              // Draw repeated pattern cells overlapping this chunk
+              const cellW = widthPx / gridCount;
+              const cellH = heightPx / gridCount;
+              const startGx = Math.floor(dx / cellW);
+              const endGx = Math.floor((dx + dw - 0.001) / cellW);
+              const startGy = Math.floor(dy / cellH);
+              const endGy = Math.floor((dy + dh - 0.001) / cellH);
+
+              eCtx.save();
+              eCtx.beginPath();
+              eCtx.rect(dx, dy, dw, dh);
+              eCtx.clip();
+
+              for (let gy = startGy; gy <= endGy; gy++) {
+                for (let gx = startGx; gx <= endGx; gx++) {
+                  eCtx.drawImage(
+                    baseTile,
+                    gx * cellW,
+                    gy * cellH,
+                    cellW + 0.5,
+                    cellH + 0.5
+                  );
+                }
+              }
+              eCtx.restore();
+            }
+
+            doneChunks++;
+            const pct = Math.min(92, Math.round((doneChunks / totalChunks) * 85) + 5);
+            dom.exportProgressBar.style.width = `${pct}%`;
+            dom.exportProgressPct.textContent = `${pct}%`;
+            dom.exportProgressText.textContent = `Rendering chunk ${doneChunks}/${totalChunks}...`;
+
+            // Yield to event loop so UI remains responsive
+            await new Promise((resolve) => setTimeout(resolve, 0));
+          }
+        }
+
+        dom.exportProgressText.textContent = 'Injecting 300 DPI pHYs metadata & encoding PNG...';
+        dom.exportProgressBar.style.width = '96%';
+        dom.exportProgressPct.textContent = '96%';
+
+        const rawBlob = await new Promise((resolve) => exportCanvas.toBlob(resolve, 'image/png'));
+        if (!rawBlob) throw new Error('Canvas toBlob returned null');
+
+        const rawBuffer = await rawBlob.arrayBuffer();
+        const dpiBuffer = inject300DpiPhysChunk(rawBuffer, 300);
+        const finalBlob = new Blob([dpiBuffer], { type: 'image/png' });
+
+        // Trigger file download
+        const url = URL.createObjectURL(finalBlob);
+        const mirrorTag = state.mirrorSublimation ? '_MIRROR' : '';
+        const filename = `kenworks-pattern-${widthPx}x${heightPx}_300DPI${mirrorTag}.png`;
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+        dom.exportProgressBar.style.width = '100%';
+        dom.exportProgressPct.textContent = '100%';
+        dom.exportProgressText.textContent = 'Export complete!';
+
+        showMessage(
+          `Na-export ang "${filename}" (${widthPx} × ${heightPx} px, ${inchesW}" × ${inchesH}" @ 300 DPI).`,
+          'success'
+        );
+      } catch (err) {
+        console.error(err);
+        showMessage(
+          'Hindi na-encode ang ganitong kalaking resolution sa memory ng device. Subukan ang mas mababang custom size o 4K/8K preset.',
+          'error'
+        );
+      } finally {
+        state.isExporting = false;
+        dom.exportPngBtn.disabled = false;
+        setTimeout(() => {
+          dom.exportProgressBox.classList.add('hidden');
+        }, 1800);
+      }
+    }
+
+    // --- UI Event Listeners Wiring ---
+    function setCropModeUI(mode) {
+      dom.cropModeBtns.forEach((btn) => {
+        const active = btn.dataset.cropMode === mode;
+        btn.className = active
+          ? 'crop-mode-btn py-2 px-2 rounded-lg text-[11px] font-semibold bg-cyan-500 text-slate-950 transition'
+          : 'crop-mode-btn py-2 px-2 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition';
+      });
+    }
+
+    function setActiveToolUI(tool) {
+      state.activeTool = tool;
+      const buttons = {
+        nav: dom.toolNavBtn,
+        wand: dom.toolWandBtn,
+        brush: dom.toolBrushBtn,
+        splitBox: dom.toolSplitRegionBtn,
+      };
+      Object.entries(buttons).forEach(([k, btn]) => {
+        if (!btn) return;
+        if (k === tool) {
+          btn.className = 'tool-btn py-2 px-2 rounded-xl text-[11px] font-semibold bg-cyan-500/20 border border-cyan-500 text-cyan-200 transition flex items-center justify-center gap-1.5';
+        } else {
+          btn.className = 'tool-btn py-2 px-2 rounded-xl text-[11px] font-semibold bg-studio-card hover:bg-slate-800 border border-studio-border text-slate-300 transition flex items-center justify-center gap-1.5';
+        }
+      });
+
+      const badgeLabels = {
+        nav: 'PAN / CROP BOX',
+        wand: 'MAGIC CUT (CLICK COLOR)',
+        brush: 'ERASE BRUSH',
+        splitBox: 'MANUAL SPLIT BOX (DRAG)',
+      };
+      dom.activeToolBadge.textContent = badgeLabels[tool] || 'PAN / CROP BOX';
+      dom.mainCanvas.style.cursor = tool === 'nav' ? 'grab' : 'crosshair';
+    }
+
+    // Upload & Drag-and-Drop
+    dom.fileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => loadImageFromSrc(ev.target.result, file.name);
+      reader.readAsDataURL(file);
+    });
+
+    dom.dropZone.addEventListener('click', () => dom.fileInput.click());
+    dom.dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dom.dropZone.classList.add('border-cyan-400', 'bg-cyan-950/20');
+    });
+    dom.dropZone.addEventListener('dragleave', () => {
+      dom.dropZone.classList.remove('border-cyan-400', 'bg-cyan-950/20');
+    });
+    dom.dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dom.dropZone.classList.remove('border-cyan-400', 'bg-cyan-950/20');
+      const file = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => loadImageFromSrc(ev.target.result, file.name);
+      reader.readAsDataURL(file);
+    });
+
+    dom.loadSampleBtn.addEventListener('click', () => {
+      const dataUrl = generateSampleSublimationShirt();
+      loadImageFromSrc(dataUrl, 'Sample Sublimation Jersey');
+    });
+
+    dom.resetAllBtn.addEventListener('click', () => {
+      state.filters = {
+        smooth: 0,
+        saturation: 115,
+        contrast: 108,
+        brightness: 100,
+        sharpness: 15,
+        wandTolerance: 28,
+        brushSize: 28,
+      };
+      dom.smoothSlider.value = 0;
+      dom.smoothVal.textContent = '0';
+      dom.satSlider.value = 115;
+      dom.satVal.textContent = '115%';
+      dom.contrastSlider.value = 108;
+      dom.contrastVal.textContent = '108%';
+      dom.brightSlider.value = 100;
+      dom.brightVal.textContent = '100%';
+      dom.sharpSlider.value = 15;
+      dom.sharpVal.textContent = '15';
+      dom.tolSlider.value = 28;
+      dom.tolVal.textContent = '28';
+      dom.brushSlider.value = 28;
+      dom.brushVal.textContent = '28 px';
+      dom.seamBlendSlider.value = 10;
+      dom.seamBlendVal.textContent = '10%';
+      state.seamBlend = 10;
+      dom.mirrorToggle.checked = false;
+      state.mirrorSublimation = false;
+
+      restoreFullMask();
+      resetCropBoxForMode('full');
+      setCropModeUI('full');
+      fitViewToCanvas();
+      showMessage('Na-reset ang mga filter, crop box, at mirror settings.', 'info');
+    });
+
+    // Crop Modes
+    dom.cropModeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.cropMode;
+        setCropModeUI(mode);
+        resetCropBoxForMode(mode);
+      });
+    });
+
+    dom.centerCropBtn.addEventListener('click', () => {
+      if (!state.sourceWidth) return;
+      state.cropBox.x = Math.round((state.sourceWidth - state.cropBox.w) / 2);
+      state.cropBox.y = Math.round((state.sourceHeight - state.cropBox.h) / 2);
+      updateCropBoxReadout();
+      drawMainCanvas();
+      updateSeamlessRepeatPreview();
+    });
+
+    dom.fitToCropBtn.addEventListener('click', () => {
+      if (!state.sourceWidth) return;
+      state.cropBox = { x: 0, y: 0, w: state.sourceWidth, h: state.sourceHeight };
+      applyAspectRatioToCropBox();
+      updateCropBoxReadout();
+      drawMainCanvas();
+      updateSeamlessRepeatPreview();
+    });
+
+    dom.aspectPresetSelect.addEventListener('change', (e) => {
+      state.aspectPreset = e.target.value;
+      applyAspectRatioToCropBox();
+      updateCropBoxReadout();
+      drawMainCanvas();
+      updateSeamlessRepeatPreview();
+    });
+
+    // Zoom & View Controls
+    dom.zoomInBtn.addEventListener('click', () => setZoom(state.viewScale * 1.2));
+    dom.zoomOutBtn.addEventListener('click', () => setZoom(state.viewScale / 1.2));
+    dom.fitViewBtn.addEventListener('click', fitViewToCanvas);
+
+    // Filter Sliders
+    dom.smoothSlider.addEventListener('input', (e) => {
+      state.filters.smooth = Number(e.target.value);
+      dom.smoothVal.textContent = String(state.filters.smooth);
+      processImageAndUpdate();
+    });
+
+    dom.satSlider.addEventListener('input', (e) => {
+      state.filters.saturation = Number(e.target.value);
+      dom.satVal.textContent = `${state.filters.saturation}%`;
+      processImageAndUpdate();
+    });
+
+    dom.contrastSlider.addEventListener('input', (e) => {
+      state.filters.contrast = Number(e.target.value);
+      dom.contrastVal.textContent = `${state.filters.contrast}%`;
+      processImageAndUpdate();
+    });
+
+    dom.brightSlider.addEventListener('input', (e) => {
+      state.filters.brightness = Number(e.target.value);
+      dom.brightVal.textContent = `${state.filters.brightness}%`;
+      processImageAndUpdate();
+    });
+
+    dom.sharpSlider.addEventListener('input', (e) => {
+      state.filters.sharpness = Number(e.target.value);
+      dom.sharpVal.textContent = String(state.filters.sharpness);
+      processImageAndUpdate();
+    });
+
+    // Cutout Tools
+    dom.toolNavBtn.addEventListener('click', () => setActiveToolUI('nav'));
+    dom.toolWandBtn.addEventListener('click', () => setActiveToolUI('wand'));
+    dom.toolBrushBtn.addEventListener('click', () => setActiveToolUI('brush'));
+    dom.toolSplitRegionBtn.addEventListener('click', () => setActiveToolUI('splitBox'));
+
+    dom.autoSplitMotifsBtn.addEventListener('click', autoSegmentPatternMotifs);
+
+    dom.minMotifAreaSlider.addEventListener('input', (e) => {
+      state.splitterSettings.minAreaPct = Number(e.target.value);
+      dom.minMotifAreaVal.textContent = `${state.splitterSettings.minAreaPct.toFixed(1)}%`;
+    });
+
+    dom.colorClusterSlider.addEventListener('input', (e) => {
+      state.splitterSettings.colorSensitivity = Number(e.target.value);
+      dom.colorClusterVal.textContent = String(state.splitterSettings.colorSensitivity);
+    });
+
+    dom.exportAllPiecesBtn.addEventListener('click', exportAllPiecesBatch300Dpi);
+
+    dom.clearPiecesBtn.addEventListener('click', () => {
+      state.separatedPieces = [];
+      renderSeparatedPatternsList();
+      drawMainCanvas();
+      updateSeamlessRepeatPreview();
+      showMessage('Na-clear ang lahat ng separated pattern pieces.', 'info');
+    });
+
+    dom.tolSlider.addEventListener('input', (e) => {
+      state.filters.wandTolerance = Number(e.target.value);
+      dom.tolVal.textContent = String(state.filters.wandTolerance);
+    });
+
+    dom.brushSlider.addEventListener('input', (e) => {
+      state.filters.brushSize = Number(e.target.value);
+      dom.brushVal.textContent = `${state.filters.brushSize} px`;
+    });
+
+    dom.undoMaskBtn.addEventListener('click', undoMask);
+    dom.restoreMaskBtn.addEventListener('click', restoreFullMask);
+
+    // Seamless Repeat Grid Controls
+    dom.repeatBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.repeatGrid = Number(btn.dataset.repeat);
+        dom.repeatBtns.forEach((b) => {
+          const isSel = Number(b.dataset.repeat) === state.repeatGrid;
+          b.className = isSel
+            ? 'repeat-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-cyan-500 text-slate-950 transition'
+            : 'repeat-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-white transition';
+        });
+        updateSeamlessRepeatPreview();
+      });
+    });
+
+    dom.seamBlendSlider.addEventListener('input', (e) => {
+      state.seamBlend = Number(e.target.value);
+      dom.seamBlendVal.textContent = `${state.seamBlend}%`;
+      updateSeamlessRepeatPreview();
+    });
+
+    dom.refreshPreviewBtn.addEventListener('click', updateSeamlessRepeatPreview);
+
+    // Resolution & 300 DPI Controls
+    dom.resolutionPreset.addEventListener('change', (e) => {
+      state.resolutionPreset = e.target.value;
+      updateResolutionReadout();
+    });
+
+    dom.unitInBtn.addEventListener('click', () => {
+      if (state.unit === 'in') return;
+      state.unit = 'in';
+      dom.unitInBtn.className = 'px-2 py-0.5 rounded bg-cyan-500 text-slate-950 font-semibold';
+      dom.unitCmBtn.className = 'px-2 py-0.5 rounded text-slate-300 hover:text-white';
+      document.querySelectorAll('.unit-label').forEach((el) => (el.textContent = 'in'));
+      const cmW = Number(dom.physWidthInput.value) || 60;
+      const cmH = Number(dom.physHeightInput.value) || 90;
+      dom.physWidthInput.value = (cmW / 2.54).toFixed(1);
+      dom.physHeightInput.value = (cmH / 2.54).toFixed(1);
+      state.resolutionPreset = 'custom_300';
+      dom.resolutionPreset.value = 'custom_300';
+      updateResolutionReadout();
+    });
+
+    dom.unitCmBtn.addEventListener('click', () => {
+      if (state.unit === 'cm') return;
+      state.unit = 'cm';
+      dom.unitCmBtn.className = 'px-2 py-0.5 rounded bg-cyan-500 text-slate-950 font-semibold';
+      dom.unitInBtn.className = 'px-2 py-0.5 rounded text-slate-300 hover:text-white';
+      document.querySelectorAll('.unit-label').forEach((el) => (el.textContent = 'cm'));
+      const inW = Number(dom.physWidthInput.value) || 24;
+      const inH = Number(dom.physHeightInput.value) || 36;
+      dom.physWidthInput.value = (inW * 2.54).toFixed(1);
+      dom.physHeightInput.value = (inH * 2.54).toFixed(1);
+      state.resolutionPreset = 'custom_300';
+      dom.resolutionPreset.value = 'custom_300';
+      updateResolutionReadout();
+    });
+
+    function onCustomPrintSizeChange() {
+      state.physWidth = Number(dom.physWidthInput.value) || 24;
+      state.physHeight = Number(dom.physHeightInput.value) || 36;
+      state.resolutionPreset = 'custom_300';
+      dom.resolutionPreset.value = 'custom_300';
+      updateResolutionReadout();
+    }
+
+    dom.physWidthInput.addEventListener('input', onCustomPrintSizeChange);
+    dom.physHeightInput.addEventListener('input', onCustomPrintSizeChange);
+
+    dom.mirrorToggle.addEventListener('change', (e) => {
+      state.mirrorSublimation = e.target.checked;
+      updateSeamlessRepeatPreview();
+    });
+
+    dom.exportTileMode.addEventListener('change', (e) => {
+      state.exportTileMode = e.target.value;
+    });
+
+    dom.exportPngBtn.addEventListener('click', exportHighResPng300Dpi);
+
+    // Responsive Resize Listener
+    window.addEventListener('resize', () => {
+      resizeMainCanvas();
+      if (state.sourceImage) {
+        fitViewToCanvas();
+      }
+    });
+
+    // Initial Setup on Page Load
+    resizeMainCanvas();
+    updateResolutionReadout();
+    updateSeamlessRepeatPreview();
+  </script>
+</body>
+</html>
